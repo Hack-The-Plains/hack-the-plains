@@ -1,38 +1,79 @@
 ---
-// Schematic symbols scattered on the grid outside the frame, like the
-// symbols around the logo on the flyer. All come from
-// hack-the-plains-symbols/flyer-symbols (KiCad), recolored white, and every
-// one carries a reference and a value (no "?" or REF** placeholders).
+// Schematic symbols on the grid outside the frame, like the symbols around
+// the logo on the flyer. All come from KiCad, recolored white, through
+// scripts/export-symbols.py. Every one carries a reference and a value (no
+// "?" or REF** placeholders).
 //
+// They sit in mirrored pairs of similar size: one per gutter, each centered
+// in it, both centered on the same row (squares of the grid from the top).
 // w is the SVG's own width in mm. Every symbol draws at the same --mm scale
-// so their line weights and label sizes match each other.
+// so line weights and label sizes match.
+//
+// Each page has its own parts, and one joke among them: C88 (home), LS1
+// (guide), BT2 (sponsor), SW3 (conduct).
 import { url } from '../lib/url';
 
-type Sym = { file: string; w: number; side: 'l' | 'r'; row: number; dx?: number; big?: boolean };
-const symbols: Sym[] = [
-  { file: 'F1_Fuse', w: 5.42, side: 'l', row: 4 },
-  { file: 'SW1_Button', w: 10.31, side: 'l', row: 11, dx: -0.25 },
-  { file: 'U2_BME280', w: 25.6, side: 'l', row: 16, big: true },
-  { file: 'Y1_Crystal', w: 7.77, side: 'l', row: 23, dx: 0.25 },
-  { file: 'J1_USB-C', w: 25.6, side: 'l', row: 29, big: true },
-  { file: 'R1_0ohm', w: 3.88, side: 'l', row: 38 },
-  { file: 'AE1_Antenna', w: 10.15, side: 'r', row: 3, dx: 0.25 },
-  { file: 'R1_0ohm', w: 3.88, side: 'r', row: 9 },
-  { file: 'U1_ESP32-S3', w: 33.08, side: 'r', row: 14, big: true },
-  { file: 'D1_LED', w: 8.53, side: 'r', row: 22, dx: -0.25 },
-  { file: 'BT1_Battery', w: 9.3, side: 'r', row: 29 },
-  { file: 'F1_Fuse', w: 5.42, side: 'r', row: 36, dx: 0.25 },
-];
+type Sym = { file: string; w: number };
+const pages: Record<string, { row: number; l: Sym; r: Sym }[]> = {
+  home: [
+    { row: 3.5, l: { file: 'AE1_Antenna', w: 6.44 }, r: { file: 'M1_Motor', w: 6.76 } },
+    { row: 9, l: { file: 'U2_BME280', w: 25.60 }, r: { file: 'U13_MCP9808', w: 24.65 } },
+    { row: 14, l: { file: 'F1_Fuse', w: 7.77 }, r: { file: 'R1_0ohm', w: 7.77 } },
+    { row: 17.75, l: { file: 'SW1_Button', w: 10.31 }, r: { file: 'SW4_Reed', w: 10.31 } },
+    { row: 24.5, l: { file: 'J1_USB-C', w: 25.60 }, r: { file: 'U1_ESP32-S3', w: 33.08 } },
+    { row: 31.25, l: { file: 'D1_LED', w: 8.53 }, r: { file: 'D6_Diode', w: 7.77 } },
+    { row: 35.5, l: { file: 'MK1_Mic', w: 9.95 }, r: { file: 'Q1_NPN', w: 9.37 } },
+    { row: 40.5, l: { file: 'U14_EEPROM', w: 20.47 }, r: { file: 'U18_INA219', w: 20.47 } },
+    { row: 45, l: { file: 'BT1_Battery', w: 10.31 }, r: { file: 'Y1_Crystal', w: 7.77 } },
+    { row: 48.5, l: { file: 'C2_Decoupling', w: 7.77 }, r: { file: 'C88_Flux', w: 7.77 } },
+    { row: 52, l: { file: 'RV3_Trim', w: 7.77 }, r: { file: 'TH1_NTC', w: 7.77 } },
+  ],
+  guide: [
+    { row: 3, l: { file: 'RV1_Pot', w: 7.77 }, r: { file: 'R2_LDR', w: 7.77 } },
+    { row: 11, l: { file: 'M2_Servo', w: 15.50 }, r: { file: 'M3_Stepper', w: 21.19 } },
+    { row: 21, l: { file: 'A1_Nano', w: 30.62 }, r: { file: 'A2_NanoEvery', w: 28.57 } },
+    { row: 30.5, l: { file: 'C1_Cap', w: 7.77 }, r: { file: 'R3_Pullup', w: 7.77 } },
+    { row: 37, l: { file: 'U16_DS18B20', w: 15.94 }, r: { file: 'D2_RGB', w: 17.68 } },
+    { row: 44, l: { file: 'J2_I2C', w: 6.47 }, r: { file: 'TC1_Thermocouple', w: 7.43 } },
+    { row: 52, l: { file: 'U6_ToF', w: 26.19 }, r: { file: 'U5_LIS3DH', w: 25.55 } },
+    { row: 60, l: { file: 'LS1_Speaker', w: 9.77 }, r: { file: 'BZ1_Buzzer', w: 5.87 } },
+    { row: 67.5, l: { file: 'SW2_Encoder', w: 12.90 }, r: { file: 'U4_DHT11', w: 12.90 } },
+  ],
+  sponsor: [
+    { row: 3, l: { file: 'SC1_Solar', w: 7.77 }, r: { file: 'L1_Inductor', w: 7.77 } },
+    { row: 6.75, l: { file: 'T1_Transformer', w: 20.47 }, r: { file: 'U17_LiPo', w: 21.49 } },
+    { row: 10.25, l: { file: 'D3_Schottky', w: 7.77 }, r: { file: 'D4_Zener', w: 7.77 } },
+    { row: 15, l: { file: 'U8_Charger', w: 29.07 }, r: { file: 'U20_Harvester', w: 30.63 } },
+    { row: 20, l: { file: 'M4_Fan', w: 6.76 }, r: { file: 'Q2_MOSFET', w: 9.73 } },
+    { row: 24, l: { file: 'K1_Relay', w: 24.14 }, r: { file: 'U9_Buck', w: 25.55 } },
+    { row: 27.25, l: { file: 'BT2_Cell', w: 7.77 }, r: { file: 'C3_Bulk', w: 7.77 } },
+    { row: 30.25, l: { file: 'J3_Jack', w: 12.90 }, r: { file: 'U7_LDO', w: 20.83 } },
+  ],
+  conduct: [
+    { row: 2.75, l: { file: 'F2_Polyfuse', w: 7.77 }, r: { file: 'RV2_Varistor', w: 8.26 } },
+    { row: 7.25, l: { file: 'U10_555', w: 20.47 }, r: { file: 'U21_CAN', w: 25.55 } },
+    { row: 11.5, l: { file: 'LA1_Lamp', w: 10.31 }, r: { file: 'GDT1_Arrester', w: 10.31 } },
+    { row: 16.75, l: { file: 'U12_Shift', w: 22.08 }, r: { file: 'U22_Decoder', w: 21.37 } },
+    { row: 21.75, l: { file: 'SW3_Switch', w: 10.55 }, r: { file: 'SG1_SparkGap', w: 10.31 } },
+    { row: 25.25, l: { file: 'D5_TVS', w: 8.62 }, r: { file: 'D7_Diac', w: 7.77 } },
+  ],
+};
+const page = Astro.url.pathname.slice(url('/').length).replace(/\/$/, '') || 'home';
+
+// The narrowest screen whose gutter holds the pair; see the style block. The
+// wider of the two decides, so a pair always shows or hides together.
+const tier = (w: number) => (w <= 11.7 ? 'small' : w <= 21.5 ? 'mid' : 'big');
 ---
 <div class="symbols" aria-hidden="true">
-  {symbols.map((s) => (
+  {(pages[page] ?? []).map((p) => (['l', 'r'] as const).map((side) => (
     <img
-      class:list={['sym', s.side, { big: s.big }]}
-      src={url(`/symbols/${s.file}.svg`)}
+      class:list={['sym', side, tier(Math.max(p.l.w, p.r.w))]}
+      src={url(`/symbols/${p[side].file}.svg`)}
       alt=""
-      style={`--w:${s.w};--row:${s.row};--dx:${s.dx ?? 0}`}
+      loading="lazy"
+      style={`--w:${p[side].w};--row:${p.row}`}
     />
-  ))}
+  )))}
 </div>
 
 <style>
@@ -40,30 +81,26 @@ const symbols: Sym[] = [
      show instead of making the page taller. */
   .symbols {
     position: absolute;
-    inset: 0;
+    inset: var(--strip) 0 0;
     overflow: hidden;
     pointer-events: none;
   }
 
   /* The gutter is the space between the frame (11 cells = 1056px at these
-     widths) and the page edge. Small symbols (up to 124px) fit from 1360px,
-     where each gutter is about 145px; the chips (307 to 397px) from 1880px,
-     where it is about 405px. */
+     widths) and the page edge: about 144px at 1360px, 264px at 1600px, and
+     404px at 1880px, scrollbar included. Small symbols are up to 140px
+     wide, mid 258px, and big 397px. */
   .sym {
     display: none;
     position: absolute;
+    --gutter-mid: calc((50% - 5.5 * var(--cell)) / 2);
     width: calc(var(--w) * var(--mm));
     top: calc(var(--row) * var(--cell));
-    --gutter-mid: calc((50% - 5.5 * var(--cell)) / 2);
   }
-  .l { left: calc(var(--gutter-mid) + var(--dx) * var(--cell)); translate: -50% 0; }
-  .r { left: calc(100% - var(--gutter-mid) + var(--dx) * var(--cell)); translate: -50% 0; }
+  .l { left: var(--gutter-mid); translate: -50% -50%; }
+  .r { right: var(--gutter-mid); translate: 50% -50%; }
 
-  @media (min-width: 1360px) {
-    .sym { display: block; }
-    .big { display: none; }
-  }
-  @media (min-width: 1880px) {
-    .big { display: block; }
-  }
+  @media (min-width: 1360px) { .small { display: block; } }
+  @media (min-width: 1600px) { .mid { display: block; } }
+  @media (min-width: 1880px) { .big { display: block; } }
 </style>

@@ -20,9 +20,6 @@ for (const r of guide) {
     <h1 class="tab">Participant guide</h1>
 
     <div class="panel"><div class="guide">
-      <nav class="jump" aria-label="Guide sections">
-        {parts.map((p) => <a href={`#${p.id}`}>{p.name}</a>)}
-      </nav>
       {parts.map((p) => (
         <section class="part" id={p.id}>
           <h2>{p.name}</h2>
@@ -40,7 +37,15 @@ for (const r of guide) {
             </table>
           )}
           {r.more && [r.more].flat().map((m: string) => <p><Text value={m} /></p>)}
-          {r.link && <p class="link"><a href={url(r.link.href)}>{r.link.text}</a></p>}
+          {r.images?.map((i: any) => (
+            <figure class:list={[{ tall: i.height > i.width }]}>
+              <a href={url(i.src)}>
+                <img src={url(i.src)} alt={i.alt} width={i.width} height={i.height} loading="lazy" />
+              </a>
+              {i.caption && <figcaption>{i.caption}</figcaption>}
+            </figure>
+          ))}
+          {r.link && <p class="link">{r.link.href ? <a href={url(r.link.href)}>{r.link.text}</a> : `${r.link.text} coming soon`}</p>}
         </section>
           ))}
         </section>
@@ -59,16 +64,14 @@ for (const r of guide) {
   }
   .part { display: grid; gap: var(--s6); }
 
-  /* Links to the three parts, so the long page can be skipped through. */
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s2) var(--s5);
-    margin-bottom: calc(-1 * var(--s5));
-  }
-
   /* Part headings: the page's second level, in the Acumin header style. */
   .part > h2 { margin-bottom: calc(-1 * var(--s3)); }
+
+  .guide figure { margin: var(--s4) 0; }
+  /* The parking map at 400px wide is 692px tall, so it fits a laptop screen. */
+  .guide .tall { max-width: 400px; }
+  .guide figure img { display: block; width: 100%; height: auto; }
+  .guide figcaption { margin-top: var(--s2); }
 
   /* Same construction as the schedule: mono subheader on a 2px ink rule. */
   .guide h3 {
@@ -95,6 +98,14 @@ for (const r of guide) {
     white-space: nowrap;
     width: 11rem;
     padding-right: var(--s4);
+  }
+  /* Time beside item needs about 300px. Under 456px the frame is 7 squares
+     or fewer, 288px of text width at most, so the time goes above its item
+     instead of pushing past the panel or the screen. */
+  @media (max-width: 455px) {
+    th, td { display: block; width: auto; }
+    th { padding: var(--s2) 0 0; border-bottom: 0; white-space: normal; }
+    td { padding-top: 0; }
   }
 
 </style>

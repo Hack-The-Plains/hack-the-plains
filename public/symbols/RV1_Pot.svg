@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="7.7723999mm"
+   height="13.4224mm"
+   viewBox="0 0 7.7724 13.4224"
+   xmlns="http://www.w3.org/2000/svg">
+  <g
+     style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-96.1138,-93.2332)">
+    <rect
+       x="97.459999"
+       y="98.984001"
+       width="5.0799999"
+       height="2.0320001"
+       rx="0.000000" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 100,98.857 -0.508,-1.143 h 1.016 z" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 100,97.46 v 1.016" />
+  </g>
+  <g
+     style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-96.1138,-93.2332)">
+    <path
+       d="M 97.46,100 H 96.19" />
+    <g
+       class="stroked-text">
+      <path
+         d="m 97.1879,99.4809 h -0.7257 m 0.3628,0 v -1.27 m 0,0 -0.1209,0.1815 m 0,0 -0.121,0.1209 m 0,0 -0.1209,0.0605" />
+    </g>
+    <path
+       d="M 100,97.46 V 96.19" />
+    <g
+       class="stroked-text">
+      <path
+         d="m 98.3319,97.1877 -0.0605,-0.0604 m 0,0 -0.0605,-0.121 m 0,0 v -0.3024 m 0,0 0.0605,-0.1209 m 0,0 0.0605,-0.0605 m 0,0 0.1209,-0.0605 m 0,0 h 0.121 m 0,0 0.1814,0.0605 m 0,0 0.7257,0.7257 m 0,0 V 96.462" />
+    </g>
+    <path
+       d="m 102.54,100 h 1.27" />
+    <g
+       class="stroked-text">
+      <path
+         d="m 102.7517,98.2109 h 0.7862 m 0,0 -0.4234,0.4838 m 0,0 h 0.1815 m 0,0 0.1209,0.0605 m 0,0 0.0605,0.0605 m 0,0 0.0605,0.1209 m 0,0 v 0.3024 m 0,0 -0.0605,0.121 m 0,0 -0.0605,0.0605 m 0,0 -0.1209,0.0604 m 0,0 h -0.3629 m 0,0 -0.1209,-0.0604 m 0,0 -0.0605,-0.0605" />
+    </g>
+    <g
+       class="stroked-text">
+      <path
+         d="m 99.2439,94.5794 -0.4233,-0.6047 m -0.3024,0.6047 v -1.27 m 0,0 h 0.4838 m 0,0 0.121,0.0605 m 0,0 0.0605,0.0605 m 0,0 0.0604,0.1209 m 0,0 v 0.1815 m 0,0 -0.0604,0.1209 m 0,0 -0.0605,0.0605 m 0,0 -0.121,0.0605 m 0,0 h -0.4838 m 1.0886,-0.6653 0.4233,1.27 m 0,0 0.4234,-1.27 m 1.0886,1.27 h -0.7257 m 0.3628,0 v -1.27 m 0,0 -0.1209,0.1815 m 0,0 -0.121,0.1209 m 0,0 -0.1209,0.0605" />
+    </g>
+    <g
+       class="stroked-text">
+      <path
+         d="m 99.244,106.5794 h -0.7257 m 0.3628,0 v -1.27 m 0,0 -0.1209,0.1815 m 0,0 -0.121,0.1209 m 0,0 -0.1209,0.0605 m 1.5118,-0.3629 h 0.121 m 0,0 0.1209,0.0605 m 0,0 0.0605,0.0605 m 0,0 0.0605,0.1209 m 0,0 0.0605,0.2419 m 0,0 v 0.3024 m 0,0 -0.0605,0.2419 m 0,0 -0.0605,0.121 m 0,0 -0.0605,0.0605 m 0,0 -0.1209,0.0604 m 0,0 h -0.121 m 0,0 -0.1209,-0.0604 m 0,0 -0.0605,-0.0605 m 0,0 -0.0605,-0.121 m 0,0 -0.0604,-0.2419 m 0,0 v -0.3024 m 0,0 0.0604,-0.2419 m 0,0 0.0605,-0.1209 m 0,0 0.0605,-0.0605 m 0,0 0.1209,-0.0605 m 0.9676,1.27 v -1.27 m 0.121,0.7862 0.3628,0.4838 m 0,-0.8466 -0.4838,0.4838" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+---
+// The yellow strip above the nav. The count comes from event.yaml;
+// Layout.astro decides whether the strip shows.
+interface Props { count: number }
+const { count } = Astro.props;
+const text = `${count} ${count === 1 ? 'spot' : 'spots'} remaining`;
+// Two identical groups: sliding by exactly one group lands on the same
+// picture, so the loop has no visible jump.
+const groups = [0, 1];
+const copies = Array.from({ length: 12 });
+---
+<div class="spots">
+  <p class="visually-hidden">{text}</p>
+  <div class="track" aria-hidden="true">
+    {groups.map(() => (
+      <div class="group">{copies.map(() => <span>{text}</span>)}</div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .spots {
+    position: relative;
+    height: var(--strip);
+    overflow: hidden;
+    background: var(--yellow);
+    color: var(--black); /* 9.0:1 on yellow; white is 2.0:1 */
+    font-weight: 650;
+    line-height: var(--strip);
+    white-space: nowrap;
+  }
+
+  /* Still by default: one centered copy. */
+  .track { text-align: center; }
+  .group + .group,
+  .group span + span { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      display: flex;
+      width: max-content;
+      /* A group is about 2430px, so 45s is roughly 54px a second. */
+      animation: spots 45s linear infinite;
+    }
+    .spots:hover .track { animation-play-state: paused; }
+    /* At least a screen wide, so very wide windows never show a gap. */
+    .group,
+    .group + .group {
+      display: flex;
+      flex: none;
+      justify-content: space-around;
+      min-width: 100vw;
+    }
+    .group span,
+    .group span + span { display: block; padding-inline: var(--s5); }
+  }
+
+  @keyframes spots {
+    to { transform: translateX(-50%); }
+  }
+</style>

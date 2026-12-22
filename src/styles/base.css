@@ -16,6 +16,8 @@
   /* Sticky banner height in Layout.astro: nav only on phones, logo and
      nav from 640px. */
   --banner: 48px;
+  /* Height of the spots strip (Spots.astro), 0 when it is hidden. */
+  --strip: 0px;
   /* Scale for the schematic symbols: 12px per KiCad mm puts their 1.27mm
      labels at 15px, readable like the flyer's, and 0.15mm strokes at 1.8px. */
   --mm: 12px;
@@ -31,6 +33,8 @@
   :root { --cell: 96px; }
 }
 
+body.has-strip { --strip: 40px; }
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -38,16 +42,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* In-page links (#schedule, #faq) land below the sticky banner. */
+  /* In-page links (#schedule, #help) land below the sticky banner. */
   scroll-padding-top: var(--banner);
 }
 
 /* The Grid. The tile is centered, so its vertical lines sit at
-   center ± cell/2; a frame an odd number of cells wide lands on them. */
+   center ± cell/2; a frame an odd number of cells wide lands on them.
+   The grid starts below the spots strip so blocks still land on its lines. */
 body {
   position: relative;
   margin: 0;
-  background: var(--ground) url('/grid.svg') center top / var(--cell) var(--cell) repeat;
+  background: var(--ground) url('/grid.svg') center var(--strip) / var(--cell) var(--cell) repeat;
   color: var(--ink);
   font-family: var(--font);
   /* Brand body is Acumin Light. 350 on the fallback keeps the light color
@@ -98,11 +103,12 @@ a:hover { color: var(--ink); }
   box-shadow: 0 0 0 5px var(--white);
 }
 
-/* Frame width is the largest odd number of cells that fits with a 16px
-   gutter each side, capped at 11 (1056px at 96px cells). */
+/* Frame width is the largest odd number of cells that fits with a 12px
+   gutter each side, capped at 11 (1056px at 96px cells). 12px is what lets
+   a 360px phone hold 7 squares (336px); at 16px it dropped to 5 (240px). */
 .frame {
-  width: min(100% - 32px, 66rem);
-  width: min(round(down, 100% - 32px + var(--cell), 2 * var(--cell)) - var(--cell), 11 * var(--cell));
+  width: min(100% - 24px, 66rem);
+  width: min(round(down, 100% - 24px + var(--cell), 2 * var(--cell)) - var(--cell), 11 * var(--cell));
   margin-inline: auto;
 }
 
@@ -159,6 +165,35 @@ main > .block:first-child { margin-top: calc(2 * var(--cell) - var(--banner)); }
   color: var(--ink);
   text-decoration: none;
   line-height: 1.2;
+  cursor: pointer;
+}
+/* display above would otherwise override the hidden attribute. */
+.btn[hidden] { display: none; }
+/* Under 360px the frame is 5 squares (240px). Panels drop to 12px side
+   padding there, leaving 216px. At 14px with 12px side padding the email
+   address needs about 203px, so it stays on one line. */
+@media (max-width: 359px) {
+  .panel, .tab { padding-inline: var(--s3); }
+  .btn { padding-inline: var(--s3); font-size: 0.875rem; overflow-wrap: anywhere; }
+  /* The icon's 28px would push the address onto a second line. */
+  .btn-email .icon { display: none; }
+}
+/* Phones: 16px sides instead of 24px, so the icon and the address (about
+   245px) fit on one line in the 288px a 375px screen leaves. */
+@media (min-width: 360px) and (max-width: 479px) {
+  .btn-email { padding-inline: var(--s4); }
+}
+/* 20px matches the button's line height, so icons don't make it taller. */
+.icon {
+  width: 20px;
+  height: 20px;
+  margin-right: var(--s2);
+  vertical-align: bottom;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .btn-solid { background: var(--yellow); }
 .btn-outline { background: var(--white); }
@@ -181,6 +216,10 @@ main > .block:first-child { margin-top: calc(2 * var(--cell) - var(--banner)); }
   border-bottom: 1px solid var(--rule);
 }
 .facts dt { font-weight: 650; }
+/* Same width: a 120px label column leaves 80px for values, so stack them. */
+@media (max-width: 359px) {
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
 
 /* Unwritten copy. Visible on purpose so it cannot ship unnoticed. */
 .copy-todo {

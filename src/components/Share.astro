@@ -1,0 +1,21 @@
+---
+// Opens the device's share tray with the message from event.yaml and a link
+// to the home page. Starts hidden and shows only where the browser has a
+// share tray (phones, some desktops), so it is never a dead button.
+import Icon from './Icon.astro';
+import event from '../data/event.yaml';
+const home = new URL(import.meta.env.BASE_URL, Astro.site).href;
+---
+<button type="button" class="btn btn-outline" data-share data-text={event.share_message} data-url={home} hidden><Icon name="share" />Share</button>
+
+<script>
+  if (navigator.share) {
+    document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) => {
+      b.hidden = false;
+      b.addEventListener('click', () => {
+        // Rejects when the person closes the tray, which is not an error.
+        navigator.share({ text: b.dataset.text, url: b.dataset.url }).catch(() => {});
+      });
+    });
+  }
+</script>

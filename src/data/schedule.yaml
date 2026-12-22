@@ -1,45 +1,42 @@
-# One entry per day. Rows show in the order written.
+# For participants only: mentor check-ins are on the internal schedule.
+# One line per time. One entry per day. Rows show in the order written.
 # note (optional) shows under a row or under a day's table.
 - day: Friday, January 22
   rows:
     - time: 5:00 PM
-      item: Registration and team formation
+      item: Check-in
     - time: 6:00 PM
-      item: Dinner and keynote speaker
+      item: Dinner
+    - time: 6:15 PM
+      item: Commencement speech by Dr. Nelms
     - time: 6:30 PM
       item: Event kickoff
       note: Rules, expectations, and logistics.
     - time: 7:00 PM
       item: Brainstorming phase
-    - time: 7:00 PM
-      item: Mentor check-in 1
     - time: 8:00 PM
       item: Build phase
       note: Project work can officially begin.
     - time: 10:00 PM
-      item: Day 1 wrap-up
+      item: Day 1 wrap-up, building closes
 - day: Saturday, January 23
   rows:
     - time: 8:00 AM
       item: Makerspace opens
     - time: 9:00 AM
       item: Breakfast
-    - time: 11:00 AM
-      item: Mentor check-in 2
     - time: 12:00 PM
       item: Lunch
-    - time: 5:00 PM
-      item: Mentor check-in 3
     - time: 6:00 PM
       item: Dinner
     - time: 8:00 PM
       item: Makerspace closes
+    - time: 10:00 PM
+      item: Building closes
 - day: Sunday, January 24
   rows:
     - time: 7:00 AM
       item: Breakfast
-    - time: 8:00 AM
-      item: Final mentor check-in
     - time: 8:00 AM
       item: Makerspace opens
     - time: 10:00 AM

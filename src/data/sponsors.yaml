@@ -1,9 +1,8 @@
-# Confirmed sponsors. The Sponsors section on the home page stays hidden
-# while this list is empty. tier must match a name in tiers.yaml.
+# Confirmed sponsors. Logos show in the Sponsors section on the home page, in
+# the order written.
 # Logos go in public/logos/sponsors/.
 #
 # - name: Example Co
-#   tier: Gold
 #   url: https://example.com
 #   logo: /logos/sponsors/example.svg
 []

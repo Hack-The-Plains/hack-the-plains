@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="7.7723999mm"
+   height="7.4828mm"
+   viewBox="0 0 7.7724 7.4827999"
+   xmlns="http://www.w3.org/2000/svg">
+  <g
+     style="fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-96.1138,-96.1729)">
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 98.73,101.27 v -2.54 h 0.508" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="M 101.27,100 H 98.73" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="M 101.27,101.27 V 98.73 L 98.73,100 Z" />
+  </g>
+  <g
+     style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-96.1138,-96.1729)">
+    <path
+       d="m 98.73,100 h -2.54 m 5.08,0 h 2.54" />
+    <g
+       class="stroked-text">
+      <path
+         d="m 99.0626,97.5795 v -1.27 m 0,0 h 0.3024 m 0,0 0.1814,0.0605 m 0,0 0.121,0.121 m 0,0 0.0605,0.1209 m 0,0 0.0604,0.2419 m 0,0 v 0.1814 m 0,0 -0.0604,0.2419 m 0,0 -0.0605,0.121 m 0,0 -0.121,0.121 m 0,0 -0.1814,0.0604 m 0,0 h -0.3024 m 1.8143,-0.8466 v 0.8466 m -0.3024,-1.3304 -0.3023,0.9071 m 0,0 h 0.7861" />
+    </g>
+    <g
+       class="stroked-text">
+      <path
+         d="m 99.1533,102.3095 h -0.6048 m 0,0 -0.0604,0.6048 m 0,0 0.0604,-0.0605 m 0,0 0.121,-0.0605 m 0,0 h 0.3024 m 0,0 0.1209,0.0605 m 0,0 0.0605,0.0605 m 0,0 0.0605,0.1209 m 0,0 v 0.3024 m 0,0 -0.0605,0.121 m 0,0 -0.0605,0.0605 m 0,0 -0.1209,0.0604 m 0,0 h -0.3024 m 0,0 -0.121,-0.0604 m 0,0 -0.0604,-0.0605 m 1.0885,-1.1491 0.4233,1.27 m 0,0 0.4234,-1.27 m 1.0886,1.27 h -0.7257 m 0.3628,0 v -1.27 m 0,0 -0.1209,0.1815 m 0,0 -0.121,0.1209 m 0,0 -0.1209,0.0605" />
+    </g>
+  </g>
+</svg>

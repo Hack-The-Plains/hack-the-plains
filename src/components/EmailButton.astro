@@ -1,0 +1,34 @@
+---
+// Email button. A click copies the address and still opens the mail app:
+// on a computer with no mail app set up, a mailto link alone does nothing.
+// The slot is the label.
+import Icon from './Icon.astro';
+import event from '../data/event.yaml';
+interface Props { subject: string }
+const href = `mailto:${event.email}?subject=${encodeURIComponent(`${event.name} ${event.year} ${Astro.props.subject}`)}`;
+---
+<a class="btn btn-solid btn-email" href={href} data-copy={event.email}><Icon name="email" /><span aria-live="polite"><slot /></span></a>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-copy]').forEach((a) => {
+    const label = a.querySelector('span')!;
+    const text = label.textContent;
+    let timer: number | undefined;
+    a.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(a.dataset.copy!);
+      } catch {
+        return; // Clipboard blocked: the mailto link still works.
+      }
+      // Hold the size, so the shorter word doesn't shift the page.
+      a.style.minWidth = `${a.offsetWidth}px`;
+      a.style.minHeight = `${a.offsetHeight}px`;
+      label.textContent = 'Email copied';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = text;
+        a.style.minWidth = a.style.minHeight = '';
+      }, 2000);
+    });
+  });
+</script>

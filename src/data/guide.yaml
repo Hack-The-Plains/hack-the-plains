@@ -4,22 +4,31 @@
 # During the event, Sunday. Within a group, sections follow the weekend's order.
 # more can be one string or a list of strings, one per paragraph.
 # Wrap words in **double asterisks** to bold them.
+# images (optional) show above the link: src, alt, width, height, and an
+# optional caption. Tapping one opens it full size.
 # link (optional) shows last, as its own line: text and href.
+# A blank href shows the text with "coming soon" and no link.
 # An href starting with / is a page on this site, such as /conduct.
 # Times repeat schedule.yaml; when one changes, change the other.
 
 - part: Before the event
   title: Who can compete
-  text: "Any Auburn undergraduate student. Graduate students can take part as mentors instead."
+  text: "**Auburn undergraduate students only.** Students from other schools can't participate. Graduate students can't compete, but they can sign up to be mentors."
   link:
     text: Sign up to mentor or volunteer
     href: /#help
 
 - title: Pre-registration
   text: "The pre-registration form is open now. Completing it **guarantees your spot**. The form collects information about you and your team preference."
+  times:
+    - when: January 1
+      what: Registration closes
   link:
     text: Pre-registration form
     href: https://auburn.qualtrics.com/jfe/form/SV_71XZi0rPkPIcz2K
+
+- title: Event updates
+  text: "We're making an email chain with everyone who registers. It is the **only official channel** for information about the event."
 
 - title: Makerspace safety
   text: "Every participant **must complete the Makerspace Basic Safety Training before the event**. If you haven't finished it, you can't compete."
@@ -29,11 +38,33 @@
     href: https://makerspace.eng.auburn.edu/training/1
 
 - title: Teams
-  text: "Teams form at registration, Friday 5:00 PM, and sit together at their tables."
-  more: "Teams will have two to five students. Teams can be formed before the competition or at registration. Students who do not indicate a preference during registration will be automatically assigned to a team based on year and major."
+  text: "Teams are set before the event. Check in Friday at 5:00 PM and sit with your team at your table."
+  more: "Teams will have two to five students. Students who do not indicate a preference during registration will be automatically assigned to a team based on year and major."
+
+- title: How to prepare
+  text: "Do a small Arduino project: install the Arduino IDE, make a board blink an LED, then read a sensor and print its value."
+  more:
+    - "Getting the right tools set up and toolchains installed (VS Code, the Arduino IDE, a Linux machine) is a lot of the struggle. If you already know Python, it will help you a lot with the AI side, but it isn't required."
+    - "Not an engineer? Come with a problem you've noticed on campus. Teams need people who can explain a problem and pitch the solution as much as they need technical people to build it."
 
 - title: What to bring
   text: "Bring your laptop, charger, and any adapters or accessories you like to work with, plus paper and something to write with. Also bring your **Makerspace badge and safety glasses**. We provide the tools for the build."
+
+- title: Getting there
+  text: "The event is in the **Grand Hall, on the third floor** of the Brown-Kopel Engineering Student Achievement Center. We'll have directions in the building. After 5:00 PM on Friday, students can park in the two lots circled in red."
+  images:
+    - src: /parking-map.png
+      alt: "Map of the two parking lots: one at West Magnolia Avenue and Toomer Street, and one at the end of Wilmore Drive, just south of Brown-Kopel."
+      width: 940
+      height: 1626
+    - src: /entrances.jpg
+      alt: "Brown-Kopel from the lawn, with two doors circled: one between the tall columns on the ground floor, and one under the awning at the corner on the bottom floor."
+      caption: "Enter through either door circled in red: the ground floor or the bottom floor. Photo: Auburn Engineering."
+      width: 910
+      height: 580
+  link:
+    text: 152 Wilmore Dr, Auburn, AL 36849
+    href: https://www.google.com/maps/search/?api=1&query=152%20Wilmore%20Dr%2C%20Auburn%2C%20AL%2036849
 
 - part: During the event
   title: Expectations
@@ -45,8 +76,8 @@
     text: Code of Conduct
     href: /conduct
 
-- title: Problem statements
-  text: "A curated list of problem statements will be released at kickoff. Departments from around campus will pitch their problems and challenge teams to solve them."
+- title: Challenges
+  text: "A curated list of challenges from departments around campus will be released once kickoff wraps up."
   more:
     - "Teams can also bring a problem they've noticed on campus or in the Auburn/Opelika area and solve it over the weekend. The goal is to build technology that helps Auburn's community and to encourage collaboration across disciplines in research, academics, and projects."
 
@@ -58,27 +89,23 @@
     - when: Friday 8:00 PM
       what: Build phase starts, AI allowed for software
   more:
-    - "From the moment you receive your problem until the build phase starts, **do not use AI tools** (chatbots, LLMs, AI note-takers) to research the problem, generate ideas, pick an approach, or plan how your solution will work. Research existing solutions with web search, datasheets, papers, product pages, and conversations with your teammates and mentors. If a search engine shows an AI summary, skip it and open the sources."
+    - "From the moment you receive your challenge until the build phase starts, **do not use AI tools** (chatbots, LLMs, AI note-takers) to research the challenge, generate ideas, pick an approach, or plan how your solution will work. Research existing solutions with web search, datasheets, papers, product pages, and conversations with your teammates and mentors. If a search engine shows an AI summary, skip it and open the sources."
     - "Once the build phase starts, **you may use AI tools for software components**: writing, debugging, and testing code. The design itself and your engineering decisions are unique to your team."
     - "You are responsible for everything you submit and should be able to explain any part of it at presentations. If you are unsure whether something is allowed, ask a mentor."
 
 - title: Mentors
   text: "Each team is paired with a graduate student mentor. Your mentor will answer questions about the competition and help keep your build on track."
-  times:
-    - when: Friday 7:00 PM
-      what: Check-in 1
-    - when: Saturday 11:00 AM
-      what: Check-in 2
-    - when: Saturday 5:00 PM
-      what: Check-in 3
-    - when: Sunday 8:00 AM
-      what: Final check-in
-  more: "Mentors give high-level guidance to teams rather than giving answers. Expect questions that push your thinking and feedback on whether your plan fits the problem. Mentors won't be able to assist in writing code or handling parts."
+  more: "Mentors give high-level guidance to teams rather than giving answers. Expect questions that push your thinking and feedback on whether your plan fits the challenge. Mentors won't be able to assist in writing code or handling parts."
 
 - title: Hardware
   text: "Teams will be given a budget to spend on parts. Once the brainstorming phase is over, teams will be allowed to select parts for their build. Students should not bring their own hardware."
-  more:
-    - "Microcontrollers such as the XIAO nRF52840 Sense Plus, XIAO ESP32-S3 Sense, XIAO STM32C5, Arduino UNO Q, Raspberry Pi 4 and 3B+, and NVIDIA Jetson Orin Nano Super will be available. Sensors will include CO2, temperature, and humidity (STCC4 + SHT41); temperature, humidity, pressure, and gas (BME688); PM2.5 air quality (PMSA003I); capacitive soil moisture; voltage, current, and power (INA260); load cells for weight (NAU7802); and GPS (PA1010D). We will also have LoRa radios, 128x64 OLED displays, and LiPo batteries with chargers for portable builds."
+  more: "Students can't keep their projects after the event."
+  link:
+    text: Hardware list
+    href: ""   # link to the hardware sheet, TBD
+
+- title: Building hours
+  text: "The building closes at **10:00 PM each night**, and everyone must be out by then."
 
 - title: Physical work
   text: "Physical work (soldering, etc.) happens **only during Makerspace hours**."
@@ -87,7 +114,12 @@
       what: 8:00 AM–8:00 PM
     - when: Sunday
       what: 8:00 AM–10:00 AM
-  more: "Teams may work around the clock Friday to Sunday, but no physical work is allowed outside Makerspace hours."
+  more:
+    - "On Friday night, teams can work on anything that doesn't involve soldering or tools."
+    - "You can't solder in the Grand Hall."
+
+- title: Photos and video
+  text: "Photographers and videographers will be at the event. If you don't want to be in photos or video, just ask us."
 
 - part: Sunday
   title: Presentations

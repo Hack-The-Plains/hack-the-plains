@@ -1,9 +1,9 @@
-# The /sponsor page. Text is from the 2027 sponsorship packet.
+# The /sponsor page. One $500 tier.
 
 lede: >-
   Sixty Auburn undergraduates spend Friday evening through Sunday afternoon
   designing, soldering, and debugging hardware, then demo what they built.
-  Sponsors fund the parts and spend the weekend working next to the students.
+  Sponsors fund the parts.
 
 summary:
   - label: Format
@@ -15,45 +15,13 @@ summary:
   - label: Hosts
     value: AU Mesh Club with the Auburn IEEE chapter
 
-# Highest tier last. Each benefit lists the tiers that get it.
-tiers:
-  - name: Bronze
-    price: $250
-  - name: Silver
-    price: $750
-  - name: Gold
-    price: $2,000
-  - name: Title
-    price: $4,000
-
+price: $500
 benefits:
-  - text: Logo on the event website and venue signage
-    tiers: [Bronze, Silver, Gold, Title]
-  - text: Named in the opening and closing ceremonies
-    tiers: [Bronze, Silver, Gold, Title]
-  - text: Logo on the event t-shirt
-    tiers: [Silver, Gold, Title]
-  - text: Recruiting table on site all day Sunday
-    tiers: [Silver, Gold, Title]
-  - text: Resume book from participating students
-    tiers: [Silver, Gold, Title]
-  - text: Swag or literature in every hacker bag
-    tiers: [Silver, Gold, Title]
-  - text: Named award for a technical goal you set
-    tiers: [Gold, Title]
-  - text: 30-minute workshop or technical talk
-    tiers: [Gold, Title]
-  - text: Named in the event title and all press
-    tiers: [Title]
-  - text: Opening keynote slot
-    tiers: [Title]
-  - text: Top billing on every surface
-    tiers: [Title]
-
-tier_note: >-
-  The event is student-led. Teams pick their own projects, so sponsor awards
-  are written as goals to hit, such as best use of a given board or radio,
-  rather than as assigned builds.
+  - Logo on the event website and venue signage
+  - Shoutouts in the opening and closing ceremonies
+  - Promotional content
+  - Invitation to dinner on Friday
+  - Swag or literature handed out at the event
 
 funding_intro: >-
   Sponsorship goes straight into the event. The club takes no cut and spends
@@ -64,12 +32,12 @@ funding:
   - label: Food
     text: Five meals, drinks, and snacks.
   - label: Prizes
-    text: The award budget for the general competition and the named sponsor awards.
+    text: The award budget for the competition.
   - label: Operations
-    text: Makerspace staffing, printing, signage, and shirts.
+    text: Makerspace staffing, printing, and signage.
 
 in_kind_intro: >-
-  In-kind support counts toward a tier at fair market value, and for a
+  In-kind support counts toward the $500 at fair market value, and for a
   hardware event it is often worth more to us than cash.
 in_kind:
   - Development boards, modules, and sensors
@@ -77,10 +45,10 @@ in_kind:
   - Cloud credits and API access
   - Test equipment on loan for the weekend
   - Catering
-  - Engineers willing to mentor students
-in_kind_outro: Tell us what you have and we will match it to a tier.
+in_kind_outro: Tell us what you have.
 
-closing: Sponsorship is open for the 2027 event.
-closing_detail: Pick a tier and we will send a one-page agreement.
+closing: Sponsorship is open until January 1.
+closing_detail: Email us and we will send a one-page agreement.
 
+# PDF in public/. Blank hides the links.
 packet: /hack-the-plains-sponsorship.pdf

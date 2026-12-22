@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="6.7564001mm"
+   height="20.282801mm"
+   viewBox="0 0 6.7564002 20.2828"
+   xmlns="http://www.w3.org/2000/svg">
+  <g
+     style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-96.6218,-89.7729)">
+    <path
+       d="M 97.4601,100.5033 A 2.8642,2.8642 0 0 0 100,96.19" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="M 100,95.428 V 94.92" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="M 100,95.7328 V 95.3772" />
+  </g>
+  <g
+     style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-96.6218,-89.7729)">
+    <circle
+       cx="100"
+       cy="98.984001"
+       r="3.2512" />
+  </g>
+  <g
+     style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-96.6218,-89.7729)">
+    <path
+       d="m 102.54,100.508 a 2.8398,2.8398 0 0 0 -5.08,0" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 100,102.2352 v 0.4064" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 100,105.08 v -0.508" />
+    <path
+       d="m 99.9998,96.1899 a 2.9181,2.9181 0 0 0 2.5402,4.3181 M 100,94.92 v -2.54" />
+    <g
+       class="stroked-text">
+      <path
+         d="M 98.9971,94.1338 V 93.1662 M 99.4809,93.65 H 98.5133" />
+    </g>
+    <g
+       class="stroked-text">
+      <path
+         d="m 101.678,93.287 v 0.7257 m 0,-0.3628 h -1.27 m 0,0 0.1815,0.1209 m 0,0 0.1209,0.121 m 0,0 0.0605,0.1209" />
+    </g>
+    <path
+       d="m 100,102.54 v 2.54" />
+    <g
+       class="stroked-text">
+      <path
+         d="m 98.9971,104.2938 v -0.9676" />
+    </g>
+    <g
+       class="stroked-text">
+      <path
+         d="m 100.529,104.1727 -0.0605,-0.0604 m 0,0 -0.0605,-0.121 m 0,0 v -0.3024 m 0,0 0.0605,-0.1209 m 0,0 0.0605,-0.0605 m 0,0 0.1209,-0.0605 m 0,0 h 0.121 m 0,0 0.1814,0.0605 m 0,0 0.7257,0.7257 m 0,0 v -0.7862" />
+    </g>
+    <g
+       class="stroked-text">
+      <path
+         d="m 98.9719,91.1795 v -1.27 m 0,0 0.4234,0.9072 m 0,0 0.4233,-0.9072 m 0,0 v 1.27 m 1.149,-0.8466 v 0.8466 m -0.3024,-1.3304 -0.3023,0.9071 m 0,0 h 0.7861" />
+    </g>
+    <g
+       class="stroked-text">
+      <path
+         d="m 99.2138,109.9795 h -0.7257 m 0.3628,0 v -1.27 m 0,0 -0.1209,0.1815 m 0,0 -0.121,0.1209 m 0,0 -0.1209,0.0605 m 1.2095,-0.2419 0.0604,-0.0605 m 0,0 0.121,-0.0605 m 0,0 h 0.3024 m 0,0 0.1209,0.0605 m 0,0 0.0605,0.0605 m 0,0 0.0605,0.1209 m 0,0 v 0.121 m 0,0 -0.0605,0.1814 m 0,0 -0.7257,0.7257 m 0,0 h 0.7862 m 0.3628,-1.27 0.4233,1.27 m 0,0 0.4234,-1.27" />
+    </g>
+  </g>
+</svg>

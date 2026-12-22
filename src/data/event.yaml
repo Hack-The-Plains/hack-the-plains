@@ -12,18 +12,18 @@ dates: January 22–24, 2027
 hours: Friday 5:00 PM to Sunday 1:00 PM
 
 venue: Brown-Kopel Engineering Student Achievement Center
-room: Grand Hall, third floor
 address: 152 Wilmore Dr, Auburn, AL 36849   # also used for the map link
 city: Auburn University, Auburn, AL
-who: Up to 60 Auburn undergraduates
+who: 60 Auburn undergraduates
 cost: Free
 theme: Sustainability
 food: Provided all weekend
 
-# Pitch block under the logo, worded as on Flyer Rev. 02.
+# Pitch block under the logo, from Flyer Rev. 02. The pitch is reworded to
+# name the theme.
 headline: "Never built hardware?"
 headline_highlight: "Perfect."
-pitch: "Build your own prototype with sensors, microcontrollers, and edge AI to solve problems facing Auburn's campus."
+pitch: "Spend the weekend building your own prototype with sensors, microcontrollers, and edge AI to solve sustainability challenges facing Auburn's campus."
 tag: "No experience required."
 prizes:
   - amount: $500
@@ -31,16 +31,20 @@ prizes:
   - amount: $250
     label: Cash prize for runner-up
 
-lede: "Get a design problem Friday night, build a working solution in the Makerspace, and demo it live on Sunday. Bring a team of two to five or join one at registration."
+lede: "Get a design challenge Friday night, build a working solution in the Makerspace, and give a live demo presentation to the judges on Sunday. Sign up with a team of two to five, or we'll place you on one."
 
 # status: upcoming | open | closed
 #   upcoming  shows "Registration opens <opens>", no button
-#   open      shows the Register button, linking to url
+#   open      shows the Register button, linking to url, and "Open until <closes>"
 #   closed    shows "Registration is closed"
 registration:
   status: open
   opens: December 1, 8:00 AM
+  closes: January 1   # shown while open; set status to closed after this date
   url: https://auburn.qualtrics.com/jfe/form/SV_71XZi0rPkPIcz2K
+  # Yellow strip at the top of every page. Update by hand as people register.
+  # Shows only while status is open; 0 or blank hides it.
+  spots_remaining: 10
 
 sponsor_form: ""   # sponsor interest form link, TBD
 
@@ -56,6 +60,15 @@ helpers:
       who: Anyone who wants to help run the event
       text: "Help setup, teardown, or help with catering, registration, and decoration."
 email: aumeshclub@outlook.com
+# Text the Share button fills in; the site link is added after it.
+share_message: You should sign up for Hack the Plains 2027!
+# AU Mesh Club accounts: the Socials section on the home page, and buttons
+# in the footer of the other pages.
+social:
+  - name: LinkedIn
+    url: https://www.linkedin.com/company/aumesh
+  - name: Instagram
+    url: https://www.instagram.com/aumeshclub/
 disclaimer: Built by Claude. All content by organizers. Graphic design by humans.
 
 # Logos go in public/logos/. Leave logo empty to show the name as text.
@@ -67,7 +80,7 @@ hosts:
     url: https://ieee.auburn.edu
     logo: /logos/auburn-ieee.png
 # Departments that fund the event. Shown in the footer and the home page's
-# Sponsors section, separate from the paid tiers in sponsors.yaml.
+# Sponsors section, separate from the paid sponsors in sponsors.yaml.
 sponsored_by:
   - name: Auburn University Department of Electrical and Computer Engineering
     url: https://eng.auburn.edu/ece/

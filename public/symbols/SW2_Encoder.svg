@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="12.903198mm"
+   height="14.6304mm"
+   viewBox="0 0 12.903198 14.6304"
+   xmlns="http://www.w3.org/2000/svg">
+  <g
+     style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-92.3038,-92.6293)">
+    <rect
+       x="94.919998"
+       y="94.919998"
+       width="10.16"
+       height="10.16"
+       rx="0.000000" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 94.92,97.46 h 1.27 v 0.508" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 94.92,100 h 1.27 v 1.016 l 0.508,1.016" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 94.92,102.54 h 1.27 v -0.508" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 95.682,100 h 0.508 v -1.016 l 0.508,-1.016" />
+  </g>
+  <g
+     style="fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-92.3038,-92.6293)">
+    <circle
+       cx="96.190002"
+       cy="100"
+       r="0.25400001" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="M 99.365,101.778 V 98.222" />
+  </g>
+  <g
+     style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-92.3038,-92.6293)">
+    <circle
+       cx="99.619003"
+       cy="100"
+       r="1.905" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="M 99.619,101.778 V 98.222" />
+    <path
+       d="m 99.619,97.334 a 2.73,2.73 0 0 0 0,5.46" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 99.873,98.222 v 3.556" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 100.254,97.079 -0.762,0.254 0.635,0.381" />
+    <path
+       style="fill:none;stroke:#ffffff;stroke-width:0.254;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       d="m 100.254,103.048 -0.762,-0.254 0.635,-0.381" />
+  </g>
+  <g
+     style="fill:none;stroke:#ffffff;stroke-width:0.1524;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     transform="translate(-92.3038,-92.6293)">
+    <path
+       d="M 94.92,97.46 H 92.38" />
+    <g
+       class="stroked-text">
+      <path
+         d="m 93.3476,96.5781 h 0.6047 m -0.7257,0.3628 0.4233,-1.27 m 0,0 0.4234,1.27" />
+    </g>
+    <path
+       d="M 94.92,102.54 H 92.38" />
+    <g
+       class="stroked-text">
+      <path
+         d="m 93.7407,101.3557 0.1814,0.0605 m 0,0 0.0605,0.0604 m 0,0 0.0604,0.121 m 0,0 v 0.1814 m 0,0 -0.0604,0.121 m 0,0 -0.0605,0.0605 m 0,0 -0.121,0.0604 m 0,0 h -0.4838 m 0,0 v -1.27 m 0,0 h 0.4234 m 0,0 0.1209,0.0605 m 0,0 0.0605,0.0605 m 0,0 0.0605,0.1209 m 0,0 v 0.121 m 0,0 -0.0605,0.1209 m 0,0 -0.0605,0.0605 m 0,0 -0.1209,0.0605 m 0,0 h -0.4234" />
+    </g>
+    <path
+       d="M 94.92,100 H 92.38" />
+    <g
+       class="stroked-text">
+      <path
+         d="m 94.043,99.36 -0.0604,0.0605 m 0,0 -0.1815,0.0604 m 0,0 h -0.1209 m 0,0 -0.1814,-0.0604 m 0,0 -0.121,-0.121 m 0,0 -0.0605,-0.121 m 0,0 -0.0604,-0.2419 m 0,0 v -0.1814 m 0,0 0.0604,-0.2419 m 0,0 0.0605,-0.1209 m 0,0 0.121,-0.121 m 0,0 0.1814,-0.0605 m 0,0 h 0.1209 m 0,0 0.1815,0.0605 m 0,0 0.0604,0.0605" />
+    </g>
+    <g
+       class="stroked-text">
+      <path
+         d="m 98.3067,93.9151 0.1814,0.0604 m 0,0 h 0.3024 m 0,0 0.1209,-0.0604 m 0,0 0.0605,-0.0605 m 0,0 0.0605,-0.121 m 0,0 v -0.1209 m 0,0 -0.0605,-0.121 m 0,0 -0.0605,-0.0605 m 0,0 -0.1209,-0.0604 m 0,0 -0.2419,-0.0605 m 0,0 -0.121,-0.0605 m 0,0 -0.0605,-0.0605 m 0,0 -0.0604,-0.1209 m 0,0 v -0.121 m 0,0 0.0604,-0.1209 m 0,0 0.0605,-0.0605 m 0,0 0.121,-0.0605 m 0,0 h 0.3023 m 0,0 0.1815,0.0605 m 0.4233,-0.0605 0.3024,1.27 m 0,0 L 100,93.0684 m 0,0 0.2419,0.9071 m 0,0 0.3024,-1.27 m 0.4233,0.121 0.0604,-0.0605 m 0,0 0.121,-0.0605 m 0,0 h 0.3024 m 0,0 0.1209,0.0605 m 0,0 0.0605,0.0605 m 0,0 0.0605,0.1209 m 0,0 v 0.121 m 0,0 -0.0605,0.1814 m 0,0 -0.7257,0.7257 m 0,0 h 0.7862" />
+    </g>
+    <g
+       class="stroked-text">
+      <path
+         d="m 97.8833,106.5183 h 0.4234 m 0.1814,0.6652 h -0.6048 m 0,0 v -1.27 m 0,0 h 0.6048 m 1.2699,1.1491 -0.0604,0.0605 m 0,0 -0.1815,0.0604 m 0,0 h -0.1209 m 0,0 -0.1814,-0.0604 m 0,0 -0.121,-0.121 m 0,0 -0.0605,-0.121 m 0,0 -0.0604,-0.2419 m 0,0 v -0.1814 m 0,0 0.0604,-0.2419 m 0,0 0.0605,-0.1209 m 0,0 0.121,-0.121 m 0,0 0.1814,-0.0605 m 0,0 h 0.1209 m 0,0 0.1815,0.0605 m 0,0 0.0604,0.0605 m 1.2096,1.149 h -0.7257 m 0.3628,0 v -1.27 m 0,0 -0.1209,0.1815 m 0,0 -0.121,0.1209 m 0,0 -0.1209,0.0605 m 1.9352,0.9071 h -0.7257 m 0.3628,0 v -1.27 m 0,0 -0.1209,0.1815 m 0,0 -0.121,0.1209 m 0,0 -0.1209,0.0605" />
+    </g>
+  </g>
+</svg>

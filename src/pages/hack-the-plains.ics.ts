@@ -19,7 +19,7 @@ export function GET() {
     `DTSTART:${stamp(new Date(event.start))}`,
     `DTEND:${stamp(new Date(event.end))}`,
     `SUMMARY:${esc(`${event.name} ${event.year}`)}`,
-    `LOCATION:${esc(`${event.venue}, ${event.room}, ${event.address}`)}`,
+    `LOCATION:${esc(`${event.venue}, ${event.address}`)}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ].map(fold).join('\r\n');

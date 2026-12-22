@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import EmailButton from '../components/EmailButton.astro';
+import Share from '../components/Share.astro';
 import Text from '../components/Text.astro';
 import event from '../data/event.yaml';
 import schedule from '../data/schedule.yaml';
@@ -12,7 +15,7 @@ const reg = event.registration;
 
 // Grouped like the schedule: a heading per block, one fact per line.
 const regLine = {
-  open: 'Open',
+  open: `Open until ${reg.closes}`,
   upcoming: `Opens ${reg.opens}`,
   closed: 'Closed',
 }[reg.status as string];
@@ -20,37 +23,28 @@ const regLine = {
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.address)}`;
 
 type Line = string | { text: string; href: string };
-const facts: { label: string; lines: Line[] }[] = [
+// equal gives every line the same weight.
+const facts: { label: string; lines: Line[]; equal?: boolean }[] = [
   { label: 'When', lines: [event.dates, event.hours] },
   {
     label: 'Where',
     lines: [
       event.venue,
-      event.room,
       { text: event.address, href: mapUrl },
-      `With the ${event.partners[0].name}`,
     ],
   },
   { label: 'Who', lines: [event.who] },
-  { label: 'Registration', lines: [reg.status === 'open' && reg.url ? { text: regLine, href: reg.url } : regLine] },
+  { label: 'Registration', lines: [regLine] },
   { label: 'Cost', lines: [event.cost] },
   { label: 'Theme', lines: [event.theme] },
   { label: 'Food', lines: [event.food] },
+  { label: 'Hosts', equal: true, lines: event.hosts.map((h: any) => (h.url ? { text: h.name, href: h.url } : h.name)) },
 ];
 // While registration.url is empty the button is a placeholder ("#");
 // `npm run check` lists the empty url until it is filled in.
 const canRegister = reg.status === 'open';
 
-// Highest tier first on the page, so read tiers.yaml order backwards.
-const tierOrder = sponsorship.tiers.map((t: any) => t.name).reverse();
-const sponsorGroups = tierOrder
-  .map((tier: string) => ({ tier, list: sponsors.filter((s: any) => s.tier === tier) }))
-  .filter((g: any) => g.list.length);
-
 const helpers = event.helpers;
-const helperHref = helpers.form
-  || `mailto:${event.email}?subject=${encodeURIComponent(`${event.name} ${event.year} mentor or volunteer`)}`;
-const hostNames = event.hosts.map((h: any) => h.name).join(' and ');
 const auMesh = event.hosts.find((h: any) => h.name === 'AU Mesh Club');
 
 const jsonLd = {
@@ -60,7 +54,7 @@ const jsonLd = {
   startDate: new Date(event.start).toISOString(),
   endDate: new Date(event.end).toISOString(),
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  location: { '@type': 'Place', name: `${event.venue}, ${event.room}`, address: event.address },
+  location: { '@type': 'Place', name: event.venue, address: event.address },
   organizer: event.hosts.map((h: any) => ({ '@type': 'Organization', name: h.name, url: h.url || undefined })),
   description: event.lede.startsWith('COPY:') ? undefined : event.lede,
   isAccessibleForFree: event.cost === 'Free',
@@ -84,14 +78,8 @@ const jsonLd = {
     </picture>
   </section>
 
-  <!-- The pitch, worded and ordered as on Flyer Rev. 02. -->
+  <!-- The pitch, ordered as on Flyer Rev. 02. -->
   <section class="intro frame block panel">
-    <p class="when sub">
-      <time datetime={new Date(event.start).toISOString()}>{event.dates}</time>
-      <span class="muted">Hosted by {event.hosts.map((h: any, i: number) => (
-        <>{i > 0 && ' and '}{h.url ? <a href={h.url}>{h.name}</a> : h.name}</>
-      ))}</span>
-    </p>
     <h1 class="headline">
       {event.headline}
       <span class="highlight">{event.headline_highlight}</span>
@@ -108,6 +96,7 @@ const jsonLd = {
     <div class="actions">
       {canRegister && <a class="btn btn-solid" href={reg.url || '#'}>Register</a>}
       <a class={`btn ${canRegister ? 'btn-outline' : 'btn-solid'}`} href={url('/sponsor')}>Sponsor the event</a>
+      <Share />
       <a href={url('/hack-the-plains.ics')}>Add to calendar</a>
     </div>
   </section>
@@ -120,10 +109,12 @@ const jsonLd = {
            flyer, with a mono label where the flyer has an icon. -->
       <dl class="info">
         {facts.map((f) => (
-          <div>
+          <div class:list={[{ equal: f.equal }]}>
             <dt class="caption">{f.label}</dt>
             {f.lines.map((l) => (
-              <dd>{typeof l === 'string' ? <Text value={l} /> : <a href={l.href}>{l.text}</a>}</dd>
+              <dd>
+                {typeof l === 'string' ? <Text value={l} /> : <a href={l.href}>{l.text}</a>}
+              </dd>
             ))}
           </div>
         ))}
@@ -134,10 +125,10 @@ const jsonLd = {
   <section class="frame block" id="schedule">
     <h2 class="tab">Schedule</h2>
     <div class="panel days">
-      {schedule.map((d: any) => (
-        <div>
-          <table class="day">
-            <caption class="sub">{d.day}</caption>
+      {schedule.map((d: any, i: number) => (
+        <details class="day-block" open>
+          <summary><h3 id={`day-${i}`}>{d.day}</h3></summary>
+          <table class="day" aria-labelledby={`day-${i}`}>
             <tbody>
               {d.rows.map((r: any) => (
                 <tr>
@@ -151,9 +142,17 @@ const jsonLd = {
             </tbody>
           </table>
           {d.note && <p class="muted day-note">{d.note}</p>}
-        </div>
+        </details>
       ))}
     </div>
+    <!-- Phones start with only the first day open. Inline and right after the
+         markup, so the days close before they are painted; without
+         JavaScript they all stay open. -->
+    <script is:inline>
+      if (matchMedia('(max-width: 639px)').matches) {
+        document.querySelectorAll('.day-block + .day-block').forEach((d) => { d.open = false; });
+      }
+    </script>
   </section>
 
   <section class="frame block" id="faq">
@@ -167,6 +166,7 @@ const jsonLd = {
           </details>
         ))}
       </div>
+      <p class="actions faq-more"><a class="btn btn-outline" href={url('/guide')}>Participant guide</a></p>
     </div>
   </section>
 
@@ -183,7 +183,9 @@ const jsonLd = {
         ))}
       </dl>
       <div class="actions help-actions">
-        <a class="btn btn-solid" href={helperHref}>{helpers.form ? 'Sign up to help' : `Email ${event.email}`}</a>
+        {helpers.form
+          ? <a class="btn btn-solid" href={helpers.form}>Sign up to help</a>
+          : <EmailButton subject="mentor or volunteer">{event.email}</EmailButton>}
       </div>
     </div>
   </section>
@@ -196,22 +198,26 @@ const jsonLd = {
           <>{i > 0 && ' and '}<a href={o.url}>{o.name}</a></>
         ))}
       </p>
-      {sponsorGroups.map((g: any) => (
-        <div class="sponsor-tier">
-          <h3>{g.tier}</h3>
-          <ul class="logos">
-            {g.list.map((s: any) => (
-              <li>
-                <a href={s.url}>{s.logo ? <img src={url(s.logo)} alt={s.name} /> : s.name}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      {sponsors.length > 0 && (
+        <ul class="logos">
+          {sponsors.map((s: any) => (
+            <li>
+              <a href={s.url}>{s.logo ? <img src={url(s.logo)} alt={s.name} /> : s.name}</a>
+            </li>
+          ))}
+        </ul>
+      )}
       <div class="actions">
         <a class="btn btn-outline" href={url('/sponsor')}>Become a sponsor</a>
-        <a href={url(sponsorship.packet)}>Sponsorship packet (PDF)</a>
+        {sponsorship.packet && <a href={url(sponsorship.packet)}>Sponsorship packet (PDF)</a>}
       </div>
+    </div>
+  </section>
+
+  <section class="frame block" id="socials">
+    <h2 class="tab">Socials</h2>
+    <div class="panel actions">
+      {event.social.map((s: any) => <a class="btn btn-outline" href={s.url}><Icon name={s.name} />{s.name}</a>)}
     </div>
   </section>
 </Layout>
@@ -246,12 +252,11 @@ const jsonLd = {
   }
   @media (min-width: 900px) {
     .hero { height: calc(3 * var(--cell)); }
-    .logo { width: calc(8 * var(--cell)); }
+    /* 100% covers 900-905px windows, where a scrollbar leaves a 7-square frame. */
+    .logo { width: min(100%, 8 * var(--cell)); }
   }
 
   .intro > * + * { margin-top: var(--s5); }
-  .when { display: flex; flex-wrap: wrap; gap: 0 var(--s4); align-items: baseline; }
-  .when .muted { font-family: var(--font); font-size: 1rem; }
 
   /* The flyer's headline: the largest type on the page after the logo. */
   .headline {
@@ -312,13 +317,14 @@ const jsonLd = {
   .lede { max-width: var(--measure); }
 
   /* Details: one row per fact. Mono label, then the values behind a 2px
-     black rule, as on the flyer. One column on phones, two from 900px. */
+     black rule, as on the flyer. One column on phones, two from 920px, where the
+     frame is 9 squares even beside a scrollbar. */
   .info {
     display: grid;
     gap: var(--s5) var(--s6);
     margin-top: var(--s6);
   }
-  @media (min-width: 900px) {
+  @media (min-width: 920px) {
     .info { grid-template-columns: 1fr 1fr; }
   }
   /* Phones: label above the ruled values, since a label column would leave
@@ -341,27 +347,40 @@ const jsonLd = {
   @media (min-width: 640px) {
     .info div { grid-template-columns: 8rem 1fr; }
     .info dt { grid-column: 1; grid-row: span 6; margin-bottom: 0; }
-    .info dd { grid-column: 2; }
+    /* One rule per fact, drawn on the whole cell: cells in a row are equally
+       tall, so the left and right rules always match in length. */
+    .info dd { grid-column: 2; border-left-color: transparent; }
+    .info div { position: relative; }
+    .info div::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 calc(8rem + var(--s4));
+      border-left: 2px solid var(--ink);
+    }
   }
-  .info dd:first-of-type { font-weight: 650; }
+  .info dd:first-of-type,
+  .info .equal dd { font-weight: 650; }
+
 
   /* Three days side by side need ~300px each for the mono time column plus
      an item; that holds once the frame reaches 11 squares (1200px viewport).
      Below that, one day under the next at reading width. */
   .days {
     display: grid;
-    gap: var(--s6);
+    gap: var(--s5);
     grid-template-columns: minmax(0, 36rem);
   }
   @media (min-width: 1200px) {
-    .days { grid-template-columns: repeat(3, 1fr); }
+    .days { grid-template-columns: repeat(3, 1fr); gap: var(--s6); }
   }
   .day { width: 100%; border-collapse: collapse; }
-  .day caption {
-    text-align: left;
-    padding-bottom: var(--s2);
+  /* 12px above and below the 26px line makes a 50px tap target. */
+  .day-block summary {
+    cursor: pointer;
+    padding-block: var(--s3);
     border-bottom: 2px solid var(--ink);
   }
+  .day-block h3 { display: inline; }
   .day th, .day td {
     text-align: left;
     vertical-align: top;
@@ -378,6 +397,7 @@ const jsonLd = {
   .day-note { margin-top: var(--s3); }
 
   .faq { border-top: 1px solid var(--rule); }
+  .faq-more { margin-top: var(--s5); }
   .faq details { border-bottom: 1px solid var(--rule); }
   .faq summary {
     cursor: pointer;
@@ -389,9 +409,8 @@ const jsonLd = {
   .help-actions { margin-top: var(--s6); }
 
   .sponsored-by { max-width: var(--measure); margin-bottom: var(--s5); }
-  .sponsor-tier { margin-bottom: var(--s6); }
-  .sponsor-tier h3 { margin-bottom: var(--s4); }
   .logos {
+    margin-bottom: var(--s6);
     list-style: none;
     padding: 0;
     display: flex;
