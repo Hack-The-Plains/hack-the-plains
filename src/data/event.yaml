@@ -55,7 +55,7 @@ helpers:
   roles:
     - title: Mentors
       who: Auburn graduate students
-      text: "Each team is paired with a graduate student mentor, who meets the team at four check-ins: Friday 7:00 PM, Saturday 11:00 AM and 5:00 PM, and Sunday 8:00 AM."
+      text: "Each team is paired with a graduate student mentor, who meets the team at four check-ins."
     - title: Volunteers
       who: Anyone who wants to help run the event
       text: "Help setup, teardown, or help with catering, registration, and decoration."
