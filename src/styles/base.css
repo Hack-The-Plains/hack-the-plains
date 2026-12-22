@@ -95,6 +95,12 @@ img { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--link); text-underline-offset: 0.15em; }
 a:hover { color: var(--ink); }
+/* Bigger tap targets. Padding on inline text grows the tappable area without
+   moving anything: 26px in running text (a full line), about 40px for links
+   on their own line. */
+p a:not(.btn), dd a { padding-block: 3px; }
+p.link a, .actions a:not(.btn) { padding-block: 10px; }
+.footer-links a { padding-block: 7px; }
 
 /* Black ring with a white halo stays visible on both blue and white. */
 :focus-visible {

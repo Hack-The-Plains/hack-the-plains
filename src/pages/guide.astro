@@ -6,11 +6,12 @@ import { url } from '../lib/url';
 
 // Groups sections under their part heading (Before the event, During the
 // event, Sunday). A section with `part` starts a new group.
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 const parts: { name: string; id: string; sections: any[] }[] = [];
 for (const r of guide) {
   if (r.part || !parts.length) {
     const name = r.part ?? '';
-    parts.push({ name, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), sections: [] });
+    parts.push({ name, id: slug(name), sections: [] });
   }
   parts[parts.length - 1].sections.push(r);
 }
@@ -25,10 +26,10 @@ for (const r of guide) {
           <h2>{p.name}</h2>
           {p.sections.map((r: any) => (
         <section>
-          <h3>{r.title}</h3>
+          <h3 id={slug(r.title)}>{r.title}</h3>
           {r.text && <p><Text value={r.text} /></p>}
           {r.times && (
-            <table>
+            <table aria-labelledby={slug(r.title)}>
               <tbody>
                 {r.times.map((t: any) => (
                   <tr><th scope="row"><Text value={t.when} /></th><td><Text value={t.what} /></td></tr>

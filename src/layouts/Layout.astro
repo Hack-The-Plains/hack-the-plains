@@ -51,6 +51,7 @@ const spots = event.registration.status === 'open' ? event.registration.spots_re
     <slot name="head" />
   </head>
   <body class:list={{ 'has-strip': spots > 0 }}>
+    <a class="skip" href="#main">Skip to content</a>
     <Symbols />
     {spots > 0 && <Spots count={spots} />}
     <header class="site-header">
@@ -66,7 +67,7 @@ const spots = event.registration.status === 'open' ? event.registration.spots_re
       </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
@@ -102,6 +103,21 @@ const spots = event.registration.status === 'open' ? event.registration.spots_re
 </html>
 
 <style>
+  /* First stop for the Tab key; off screen until focused. */
+  .skip {
+    position: fixed;
+    top: var(--s2);
+    left: var(--s2);
+    z-index: 20;
+    padding: var(--s3) var(--s4);
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .skip:not(:focus) { transform: translateY(-200%); }
+  /* The skip link moves focus here; a ring around the whole page is noise. */
+  main:focus { outline: none; box-shadow: none; }
+
   /* Sticky banner: a white strip, like the guide's white blocks, with a 2px
      black rule under it echoing the logo's black outline. --banner is 48px
      on phones (nav only) and 72px from 640px (logo at 48px plus nav);
