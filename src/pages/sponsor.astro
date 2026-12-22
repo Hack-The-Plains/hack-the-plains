@@ -4,23 +4,22 @@ import event from '../data/event.yaml';
 import sp from '../data/sponsorship.yaml';
 import EmailButton from '../components/EmailButton.astro';
 import { url } from '../lib/url';
-
 ---
 <Layout title="Sponsor" description={sp.lede}>
   <section class="frame block">
     <h1 class="tab">Sponsor {event.name}</h1>
     <div class="panel intro">
-    <p class="sub">{event.dates}, {event.city}</p>
-    <p class="prose">{sp.lede}</p>
-    <div class="actions">
-      {event.sponsor_form
-        ? <a class="btn btn-solid" href={event.sponsor_form}>Sponsor interest form</a>
-        : <EmailButton subject="sponsorship">Email the organizers</EmailButton>}
-      {sp.packet && <a class="btn btn-outline" href={url(sp.packet)}>Sponsorship packet (PDF)</a>}
-    </div>
-    <dl class="facts summary">
-      {sp.summary.map((r: any) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
-    </dl>
+      <p class="sub">{event.dates}, {event.city}</p>
+      <p class="prose">{sp.lede}</p>
+      <div class="actions">
+        {event.sponsor_form
+          ? <a class="btn btn-solid" href={event.sponsor_form}>Sponsor interest form</a>
+          : <EmailButton subject="sponsorship">Email the organizers</EmailButton>}
+        {sp.packet && <a class="btn btn-outline" href={url(sp.packet)}>Sponsorship packet (PDF)</a>}
+      </div>
+      <dl class="facts summary">
+        {sp.summary.map((r: any) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+      </dl>
     </div>
   </section>
 
@@ -81,7 +80,6 @@ import { url } from '../lib/url';
   .two-col { display: grid; gap: var(--s7); }
   .two-col h2 { margin-bottom: var(--s4); }
   .two-col ul { padding-left: 1.2em; }
-  .two-col .facts dt { color: var(--ink); font-weight: 650; }
   @media (min-width: 900px) {
     .two-col { grid-template-columns: 1fr 1fr; gap: var(--s6); }
   }

@@ -1,7 +1,8 @@
 <!doctype html>
-<!-- Source of public/parking-map.png. The map is the SVG below, drawn
+<!-- Source of public/parking-map.webp. The map is the SVG below, drawn
      from OpenStreetMap data; its credit has to stay. From the project folder:
-     google-chrome --headless --allow-file-access-from-files --window-size=940,1626 --screenshot=public/parking-map.png scripts/parking-map.html -->
+     google-chrome --headless --allow-file-access-from-files --window-size=940,1626 --screenshot=/tmp/map.png scripts/parking-map.html
+     node -e "require('sharp')('/tmp/map.png').webp({lossless:true}).toFile('public/parking-map.webp')" -->
 <style>
   @font-face { font-family: 'Libre Franklin'; font-weight: 100 900; src: url(../node_modules/@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2); }
   body { margin: 0; } svg { display: block; width: 940px; height: 1626px; }

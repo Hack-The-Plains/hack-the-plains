@@ -63,16 +63,24 @@ const page = Astro.url.pathname.slice(url('/').length).replace(/\/$/, '') || 'ho
 // The narrowest screen whose gutter holds the pair; see the style block. The
 // wider of the two decides, so a pair always shows or hides together.
 const tier = (w: number) => (w <= 11.7 ? 'small' : w <= 21.5 ? 'mid' : 'big');
+// Browsers download images hidden by CSS, so each symbol is only named for
+// screens that show it (same widths as the media queries below). Others get
+// this empty picture, which costs no request.
+const from = { small: 1360, mid: 1600, big: 1880 };
+const blank = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
 ---
 <div class="symbols" aria-hidden="true">
   {(pages[page] ?? []).map((p) => (['l', 'r'] as const).map((side) => (
-    <img
-      class:list={['sym', side, tier(Math.max(p.l.w, p.r.w))]}
-      src={url(`/symbols/${p[side].file}.svg`)}
-      alt=""
-      loading="lazy"
-      style={`--w:${p[side].w};--row:${p.row}`}
-    />
+    <picture>
+      <source media={`(min-width: ${from[tier(Math.max(p.l.w, p.r.w))]}px)`} srcset={url(`/symbols/${p[side].file}.svg`)} />
+      <img
+        class:list={['sym', side, tier(Math.max(p.l.w, p.r.w))]}
+        src={blank}
+        alt=""
+        loading="lazy"
+        style={`--w:${p[side].w};--row:${p.row}`}
+      />
+    </picture>
   )))}
 </div>
 

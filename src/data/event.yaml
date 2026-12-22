@@ -34,9 +34,9 @@ prizes:
 lede: "Get a design challenge Friday night, build a working solution in the Makerspace, and give a live demo presentation to the judges on Sunday. Sign up with a team of two to five, or we'll place you on one."
 
 # status: upcoming | open | closed
-#   upcoming  shows "Registration opens <opens>", no button
+#   upcoming  shows "Opens <opens>", no button
 #   open      shows the Register button, linking to url, and "Open until <closes>"
-#   closed    shows "Registration is closed"
+#   closed    shows "Closed", no button
 registration:
   status: open
   opens: December 1, 8:00 AM
@@ -78,7 +78,7 @@ hosts:
     logo: /logos/au-mesh.svg
   - name: Auburn IEEE
     url: https://ieee.auburn.edu
-    logo: /logos/auburn-ieee.png
+    logo: /logos/auburn-ieee.webp
 # Departments that fund the event. Shown in the footer and the home page's
 # Sponsors section, separate from the paid sponsors in sponsors.yaml.
 sponsored_by:
@@ -87,7 +87,7 @@ sponsored_by:
 partners:
   - name: Auburn Makerspace
     url: https://makerspace.eng.auburn.edu
-    logo: /logos/auburn-makerspace.png
+    logo: /logos/auburn-makerspace.webp
 
 # Event logo from the designer's final files. logo is the full lockup with
 # the host marks (home page); logo_mark is the same file cropped to the

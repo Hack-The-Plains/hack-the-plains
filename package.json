@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "compress": "node scripts/compress-images.mjs",
     "check": "node scripts/check-copy.mjs"
   },
   "dependencies": {

@@ -5,7 +5,8 @@
 # more can be one string or a list of strings, one per paragraph.
 # Wrap words in **double asterisks** to bold them.
 # images (optional) show above the link: src, alt, width, height, and an
-# optional caption. Tapping one opens it full size.
+# optional caption. avif is an optional smaller copy for newer browsers;
+# remake it when the photo changes. Tapping one opens it full size.
 # link (optional) shows last, as its own line: text and href.
 # A blank href shows the text with "coming soon" and no link.
 # An href starting with / is a page on this site, such as /conduct.
@@ -53,11 +54,12 @@
 - title: Getting there
   text: "The event is in the **Grand Hall, on the third floor** of the Brown-Kopel Engineering Student Achievement Center. There is an elevator on either end of the building, and we'll have directions inside. After 5:00 PM on Friday, students can park across from Gavin next to 320 West Mag, or next to Foy Hall by Brown-Kopel. Both lots are circled in red."
   images:
-    - src: /parking-map.png
+    - src: /parking-map.webp
       alt: "Map of the two parking lots: one at West Magnolia Avenue and Toomer Street, and one at the end of Wilmore Drive, just south of Brown-Kopel."
       width: 940
       height: 1626
     - src: /entrances.jpg
+      avif: /entrances.avif
       alt: "Brown-Kopel from the lawn, with two doors circled: one between the tall columns on the ground floor, and one under the awning at the corner on the bottom floor."
       caption: "Enter through either door circled in red: the ground floor or the bottom floor. Photo: Auburn Engineering."
       width: 910

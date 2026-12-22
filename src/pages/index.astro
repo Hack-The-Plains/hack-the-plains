@@ -141,7 +141,6 @@ const jsonLd = {
               ))}
             </tbody>
           </table>
-          {d.note && <p class="muted day-note">{d.note}</p>}
         </details>
       ))}
     </div>
@@ -345,12 +344,11 @@ const jsonLd = {
     border-left: 2px solid var(--ink);
   }
   @media (min-width: 640px) {
-    .info div { grid-template-columns: 8rem 1fr; }
+    .info div { position: relative; grid-template-columns: 8rem 1fr; }
     .info dt { grid-column: 1; grid-row: span 6; margin-bottom: 0; }
     /* One rule per fact, drawn on the whole cell: cells in a row are equally
        tall, so the left and right rules always match in length. */
     .info dd { grid-column: 2; border-left-color: transparent; }
-    .info div { position: relative; }
     .info div::before {
       content: '';
       position: absolute;
@@ -360,7 +358,6 @@ const jsonLd = {
   }
   .info dd:first-of-type,
   .info .equal dd { font-weight: 650; }
-
 
   /* Three days side by side need ~300px each for the mono time column plus
      an item; that holds once the frame reaches 11 squares (1200px viewport).
@@ -394,7 +391,6 @@ const jsonLd = {
   }
 
   .row-note { margin-top: var(--s1); }
-  .day-note { margin-top: var(--s3); }
 
   .faq { border-top: 1px solid var(--rule); }
   .faq-more { margin-top: var(--s5); }

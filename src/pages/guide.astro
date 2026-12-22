@@ -25,29 +25,32 @@ for (const r of guide) {
         <section class="part" id={p.id}>
           <h2>{p.name}</h2>
           {p.sections.map((r: any) => (
-        <section>
-          <h3 id={slug(r.title)}>{r.title}</h3>
-          {r.text && <p><Text value={r.text} /></p>}
-          {r.times && (
-            <table aria-labelledby={slug(r.title)}>
-              <tbody>
-                {r.times.map((t: any) => (
-                  <tr><th scope="row"><Text value={t.when} /></th><td><Text value={t.what} /></td></tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-          {r.more && [r.more].flat().map((m: string) => <p><Text value={m} /></p>)}
-          {r.images?.map((i: any) => (
-            <figure class:list={[{ tall: i.height > i.width }]}>
-              <a href={url(i.src)}>
-                <img src={url(i.src)} alt={i.alt} width={i.width} height={i.height} loading="lazy" />
-              </a>
-              {i.caption && <figcaption>{i.caption}</figcaption>}
-            </figure>
-          ))}
-          {r.link && <p class="link">{r.link.href ? <a href={url(r.link.href)}>{r.link.text}</a> : `${r.link.text} coming soon`}</p>}
-        </section>
+            <section>
+              <h3 id={slug(r.title)}>{r.title}</h3>
+              {r.text && <p><Text value={r.text} /></p>}
+              {r.times && (
+                <table aria-labelledby={slug(r.title)}>
+                  <tbody>
+                    {r.times.map((t: any) => (
+                      <tr><th scope="row"><Text value={t.when} /></th><td><Text value={t.what} /></td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              {r.more && [r.more].flat().map((m: string) => <p><Text value={m} /></p>)}
+              {r.images?.map((i: any) => (
+                <figure class:list={[{ tall: i.height > i.width }]}>
+                  <a href={url(i.src)}>
+                    <picture>
+                      {i.avif && <source srcset={url(i.avif)} type="image/avif" />}
+                      <img src={url(i.src)} alt={i.alt} width={i.width} height={i.height} loading="lazy" />
+                    </picture>
+                  </a>
+                  {i.caption && <figcaption>{i.caption}</figcaption>}
+                </figure>
+              ))}
+              {r.link && <p class="link">{r.link.href ? <a href={url(r.link.href)}>{r.link.text}</a> : `${r.link.text} coming soon`}</p>}
+            </section>
           ))}
         </section>
       ))}
@@ -71,7 +74,7 @@ for (const r of guide) {
   .guide figure { margin: var(--s4) 0; }
   /* The parking map at 400px wide is 692px tall, so it fits a laptop screen. */
   .guide .tall { max-width: 400px; }
-  .guide figure img { display: block; width: 100%; height: auto; }
+  .guide figure img { width: 100%; }
   .guide figcaption { margin-top: var(--s2); }
 
   /* Same construction as the schedule: mono subheader on a 2px ink rule. */
@@ -108,5 +111,4 @@ for (const r of guide) {
     th { padding: var(--s2) 0 0; border-bottom: 0; white-space: normal; }
     td { padding-top: 0; }
   }
-
 </style>
