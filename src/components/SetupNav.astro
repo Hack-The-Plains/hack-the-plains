@@ -1,0 +1,43 @@
+---
+// The list of setup pages: the left bar on wide screens, a menu on phones.
+import { groups } from '../lib/setup';
+import { url } from '../lib/url';
+import LinkIcon from './LinkIcon.astro';
+interface Props { current: string }
+const { current } = Astro.props;
+const here = (path: string) => (path === current ? 'page' : undefined);
+---
+<nav aria-label="Setup pages">
+  <ul>
+    <li><a href={url('/setup')} aria-current={here('/setup')}><LinkIcon name="home" />Overview</a></li>
+    {groups.map((g) => g.split ? (
+      <li class="group">
+        <span>{g.title}</span>
+        <ul>{g.pages.map((p) => <li><a href={url(p.path)} aria-current={here(p.path)}><LinkIcon name={p.icon} />{p.title}</a></li>)}</ul>
+      </li>
+    ) : (
+      <li><a href={url(g.pages[0].path)} aria-current={here(g.pages[0].path)}><LinkIcon name={g.pages[0].icon} />{g.title}</a></li>
+    ))}
+    <li class="group"><a href={url('/hardware')}><LinkIcon name="list" />Hardware list</a></li>
+  </ul>
+</nav>
+
+<style>
+  nav { font-size: 1rem; line-height: 1.3; }
+  ul { list-style: none; padding: 0; }
+  .group { margin-block: var(--s4); }
+  /* 15px is a link's 3px bar plus its 12px padding, so the text lines up. */
+  .group > span { display: block; padding: var(--s1) var(--s3) var(--s1) 15px; font-weight: 650; }
+  /* 8px above and below 21px of text gives 37px tap targets. */
+  a {
+    display: flex;
+    gap: var(--s2);
+    padding: var(--s2) var(--s3);
+    border-left: 3px solid transparent;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a:hover { color: var(--link); text-decoration: underline; }
+  /* Same blue bar as the current page in the banner. */
+  a[aria-current='page'] { border-left-color: var(--blue); font-weight: 650; }
+</style>

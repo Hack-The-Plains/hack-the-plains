@@ -1,0 +1,279 @@
+# The /setup pages, in sidebar order. Each part has a title, an optional text,
+# and tools. A part is one page, or with split: true, one page per tool.
+# Each tool has a title, an optional text, and numbered steps. A step can have
+# href (makes it a link) and code (shown in a box to copy).
+# Page addresses come from titles: Docker is /setup/docker.
+# icon is a name from public/link-icons.svg.
+# skill: true adds the AI skill's download and copy buttons.
+# apps is a table instead of steps: name, text, and an optional href with its
+# link text. SKILL.md and the ZIP come from skill/ (see scripts/build-skill.sh).
+# board_names: true adds the table of Zephyr board names from hardware.yaml.
+# Wrap words in **double asterisks** to bold them.
+
+intro: "Do this on your laptop **before the event**. We'll set up the Jetsons, the UNO Qs, and the Raspberry Pis."
+
+# Shown at the bottom of every setup page.
+credit: "This setup guide was built by Claude."
+
+parts:
+  - title: Accounts
+    icon: accounts
+    tools:
+      - title: GitHub
+        icon: github
+        text: "Your team gets its own repo for code and design files."
+        steps:
+          - text: Create a GitHub account.
+            href: https://github.com/signup
+          - text: "We'll email you an invite to your team in the Hack the Plains organization. Accept within 7 days, before the invite expires."
+
+      - title: Discord
+        icon: discord
+        text: "Event news still goes out by email."
+        steps:
+          - text: Create a Discord account.
+            href: https://discord.com/register
+          - text: "We'll email you an invite to the Hack the Plains server."
+
+  - title: Main tools
+    split: true
+    text: "Everyone should install these."
+    tools:
+      - title: VS Code and Git
+        icon: vscode
+        steps:
+          - text: Install VS Code.
+            href: https://code.visualstudio.com/download
+          - text: Install Git.
+            href: https://git-scm.com/downloads
+          - text: "In a terminal, tell Git who you are:"
+            code: |
+              git config --global user.name "Your Name"
+              git config --global user.email "you@example.com"
+          - text: "Once you've joined your team on GitHub, open the Command Palette in VS Code (Ctrl+Shift+P, or Cmd+Shift+P on a Mac), run **Git: Clone**, and choose Clone from GitHub. Sign in and pick your team's repo."
+
+      - title: Arduino IDE (C/C++)
+        icon: arduino
+        steps:
+          - text: Install the Arduino IDE.
+            href: https://www.arduino.cc/en/software
+          - text: "Open File > Preferences (on a Mac, Arduino IDE > Settings) and add both of these to Additional boards manager URLs:"
+            code: |
+              https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+              https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
+          - text: "In Tools > Board > Boards Manager, install **esp32** by Espressif, **Seeed nRF52 mbed-enabled Boards**, and **Arduino UNO R4 Boards**."
+          - text: "If you have a board, upload File > Examples > 01.Basics > Blink."
+
+      - title: KiCad
+        icon: kicad
+        text: "For wiring diagrams. It's free and open source."
+        steps:
+          - text: Install KiCad.
+            href: https://www.kicad.org/download/
+          - text: "Follow the schematic part of KiCad's getting started guide. You can stop before the circuit board part."
+            href: https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html
+
+  - title: Keys and passwords
+    icon: key
+    text: "**Never put API keys or passwords in your repo**, even a private one."
+    tools:
+      - title: Keys in your project
+        icon: key
+        steps:
+          - text: "Your team's repo already has a .gitignore file. Before you add a key, make sure these two lines are in it, so Git skips the files that hold keys:"
+            code: |
+              .env
+              secrets.h
+          - text: "Put keys in .env for Python, or secrets.h for Arduino."
+          - text: "Before you commit, run this and check that neither file is listed:"
+            code: |
+              git status
+          - text: "If a key does get committed, cancel it where you got it and make a new one. Deleting the file isn't enough, because Git keeps old versions."
+
+      - title: GitHub secrets
+        icon: github
+        text: "Only for keys that GitHub Actions needs. Your laptop and boards can't read them."
+        steps:
+          - text: "In your repo, open Settings > Secrets and variables > Actions, and choose New repository secret."
+            href: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+          - text: "Give it a name, such as API_KEY, and paste in the key."
+          - text: "In your workflow file, add it to the step that needs it:"
+            code: |
+              env:
+                API_KEY: ${{ secrets.API_KEY }}
+
+      - title: Local passwords
+        icon: terminal
+        text: "For anything you run yourself, such as a database or dashboard."
+        steps:
+          - text: "Generate a random password of 24 letters and numbers. This works on Linux and Mac. On Windows, run it in Git Bash, which comes with Git."
+            code: |
+              LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 24; echo
+          - text: "Save it in .env. Make a new one for each thing you run."
+
+  - title: AI coding tools
+    icon: terminal
+    tools:
+      - title: Hack the Plains AI skill
+        icon: tool
+        skill: true
+        text: "Teaches your chat app the event's schedule and AI policy. It helps with setup before the event, and with code after 8:00 PM Friday. **Say \"Hack the Plains\" in the first message of every chat**, or it may not be used."
+        apps:
+          - name: ChatGPT
+            text: "Copy the text and paste it as the first message of each new chat."
+          - name: Claude
+            text: "Open Plugins > Add > Upload plugin and choose the ZIP. If your sidebar says Customize instead, open Customize > Skills > + > Create skill > Upload a skill. Code execution has to be on in Settings > Capabilities."
+            link: Claude's skill help
+            href: https://support.claude.com/en/articles/12512180-use-skills-in-claude
+          - name: Gemini
+            text: "Open Customize > Skills > Create > Upload and choose SKILL.md. Type @hack-the-plains in your first message, and again if it seems to forget."
+            link: Download SKILL.md
+            href: /skill/SKILL.md
+          - name: Grok
+            text: "Open + > Skills > Manage skills > New Skill > Upload skill file and choose the ZIP."
+
+      - title: Codex
+        icon: codex
+        text: "Works on the free ChatGPT plan, with limits."
+        steps:
+          - text: Install Codex.
+            href: https://learn.chatgpt.com/docs/quickstart
+          - text: Read the best practices.
+            href: https://learn.chatgpt.com/guides/best-practices
+
+      - title: Claude Code
+        icon: claude
+        text: "Needs a paid Claude plan or a pay-per-use API account."
+        steps:
+          - text: Install Claude Code.
+            href: https://code.claude.com/docs/en/quickstart
+          - text: Read the best practices.
+            href: https://code.claude.com/docs/en/best-practices
+
+  - title: Other tools
+    split: true
+    text: "Install these only if you plan to use them. ESP-IDF, Zephyr and the nRF Connect SDK are large downloads, so don't leave them for the event."
+    tools:
+      - title: Linux on a Windows laptop
+        icon: linux
+        text: "Every tool in this guide runs on Windows, so you only need this for Linux programs. Upload to boards from Windows, because Linux in WSL can't see USB devices without extra setup."
+        steps:
+          - text: "Open PowerShell as administrator, run this, then restart:"
+            href: https://learn.microsoft.com/en-us/windows/wsl/install
+            code: |
+              wsl --install
+          - text: "Open Ubuntu from the Start menu and make a username and password."
+          - text: "In VS Code, install the **WSL** extension."
+            href: https://code.visualstudio.com/docs/remote/wsl
+
+      - title: Docker
+        icon: docker
+        text: "Runs ready-made programs, such as a database, without installing each one. You list them in one file, and Docker Compose starts them together. This example runs a PostgreSQL database."
+        steps:
+          - text: "On Windows, set up WSL first."
+            href: /setup/linux-on-a-windows-laptop
+          - text: "Install Docker Desktop on Windows or Mac, or Docker Engine on Linux."
+            href: https://docs.docker.com/get-started/get-docker/
+          - text: "In your project folder, add a password to .env. Local passwords has a command to make one."
+            href: /setup/keys-and-passwords#local-passwords
+            code: |
+              POSTGRES_PASSWORD=paste-your-password-here
+          - text: "In the same folder, make a file named compose.yaml:"
+            code: |
+              services:
+                db:
+                  image: postgres:17
+                  restart: unless-stopped
+                  environment:
+                    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+                  ports:
+                    - "127.0.0.1:5432:5432"
+                  volumes:
+                    - db-data:/var/lib/postgresql/data
+
+              volumes:
+                db-data:
+          - text: "Start it. The first time, Docker downloads the database:"
+            code: |
+              docker compose up -d
+          - text: "Check that it works. This prints the PostgreSQL version:"
+            code: |
+              docker compose exec db psql -U postgres -c "SELECT version();"
+          - text: "If something is wrong, read the logs:"
+            code: |
+              docker compose logs db
+          - text: "Stop it when you're done. Your data is kept for next time:"
+            code: |
+              docker compose down
+          - text: "The 127.0.0.1 in the file means only this computer can connect. To let your boards or teammates connect, change that line to **5432:5432**, and run docker compose up -d again."
+          - text: "To run your own code in Docker too, follow Docker's Compose tutorial."
+            href: https://docs.docker.com/compose/gettingstarted/
+
+      - title: Working on a Raspberry Pi or Jetson
+        icon: raspberrypi
+        text: "These already run Linux. You can edit and run code on them from your laptop."
+        steps:
+          - text: "In VS Code, install the **Remote - SSH** extension."
+            href: https://code.visualstudio.com/docs/remote/ssh
+
+      - title: Python
+        icon: python
+        steps:
+          - text: "Install Python 3.12. Zephyr recommends this version, and newer ones can cause install errors."
+            href: https://www.python.org/downloads/
+          - text: "In VS Code, install the **Python** extension."
+            href: https://marketplace.visualstudio.com/items?itemName=ms-python.python
+          - text: "Make a virtual environment in your project folder. On Mac or Linux:"
+            code: |
+              python3 -m venv .venv
+              source .venv/bin/activate
+          - text: "On Windows:"
+            code: |
+              py -3.12 -m venv .venv
+              .venv\Scripts\activate
+
+      - title: ESP-IDF
+        icon: espressif
+        text: "Espressif's own C/C++ tools, for the XIAO ESP32-S3."
+        steps:
+          - text: "Install ESP-IDF with the Espressif Installation Manager (EIM). Choose Start Easy Installation."
+            href: https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/index.html
+          - text: "In VS Code, install the **ESP-IDF** extension. It finds what EIM installed."
+            href: https://docs.espressif.com/projects/vscode-esp-idf-extension/en/latest/installation.html
+          - text: "In an ESP-IDF terminal, copy the hello_world example and build it. This works without a board plugged in:"
+            code: |
+              idf.py set-target esp32s3
+              idf.py build
+          - text: "With a board plugged in, run:"
+            code: |
+              idf.py flash monitor
+
+      - title: Zephyr RTOS
+        icon: chip
+        board_names: true
+        steps:
+          - text: "Follow Zephyr's Getting Started Guide for your operating system, through installing the Zephyr SDK."
+            href: https://docs.zephyrproject.org/latest/develop/getting_started/index.html
+          - text: "For the XIAO ESP32-S3, also run:"
+            code: |
+              west blobs fetch hal_espressif
+          - text: "From the zephyr folder, build a sample for your board. This works without a board plugged in:"
+            code: |
+              west build -p always -b xiao_esp32s3/esp32s3/procpu/sense samples/hello_world
+          - text: "With a board plugged in, run:"
+            code: |
+              west flash
+
+      - title: nRF Connect SDK
+        icon: nordic
+        board_names: true
+        text: "Nordic's version of Zephyr, for the XIAO nRF52840 and the DWM3001CDK. It doesn't cover the ESP32-S3."
+        steps:
+          - text: "Install nRF Util and SEGGER J-Link. Use the J-Link version Nordic's install page lists."
+            href: https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/installation/install_ncs.html
+          - text: "In VS Code, install the **nRF Connect for VS Code Extension Pack**."
+          - text: "Open the nRF Connect icon in the sidebar, choose Install SDK, and pick the latest stable version and its matching toolchain."
+          # v3.4.3 has no xiao_nrf52840_plus board. Newer Zephyr does.
+          - text: "For the XIAO nRF52840, version 3.4.3 uses an older board name than the table below:"
+            code: |
+              xiao_ble/nrf52840/sense

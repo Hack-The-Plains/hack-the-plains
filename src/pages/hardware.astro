@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import hw from '../data/hardware.yaml';
+import { url } from '../lib/url';
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+---
+<Layout title="Hardware">
+  <section class="frame block">
+    <h1 class="tab">Hardware</h1>
+
+    <div class="panel"><div class="hw">
+      <section class="part" id="boards">
+        <h2>Boards</h2>
+        <p><a href={url('/setup')}>Set up your laptop</a></p>
+        <section>
+          <table aria-label="Boards">
+            <thead><tr><th scope="col">Board</th><th scope="col">Program it with</th></tr></thead>
+            <tbody>
+              {hw.boards.map((b: any) => (
+                <tr><th scope="row"><a href={b.href}>{b.name}</a><span class="about">{b.about}</span></th><td>{b.tools}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3 id="borrowed">Borrowed boards</h3>
+          <p>{hw.borrowed_note}</p>
+          <table aria-labelledby="borrowed">
+            <thead><tr><th scope="col">Board</th><th scope="col">Program it with</th></tr></thead>
+            <tbody>
+              {hw.borrowed.map((b: any) => (
+                <tr><th scope="row"><a href={b.href}>{b.name}</a><span class="about">{b.about}</span></th><td>{b.tools}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <section class="part" id="parts">
+        <h2>Sensors and parts</h2>
+        {hw.parts.map((g: any) => (
+          <section>
+            <h3 id={slug(g.title)}>{g.title}</h3>
+            <table aria-labelledby={slug(g.title)}>
+              <tbody>
+                {g.items.map((i: any) => <tr><th scope="row"><a href={i.href}>{i.name}</a></th><td>{i.about}</td></tr>)}
+              </tbody>
+            </table>
+          </section>
+        ))}
+      </section>
+    </div></div>
+  </section>
+</Layout>
+
+<style>
+  /* Same column and headings as the guide, so the two pages read as one. */
+  .hw {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s7);
+    max-width: var(--measure);
+  }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .part > h2 { margin-bottom: calc(-1 * var(--s3)); }
+  h3 {
+    padding-bottom: var(--s2);
+    margin-bottom: var(--s3);
+    border-bottom: 2px solid var(--ink);
+  }
+  p + table { margin-top: var(--s3); }
+
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: var(--s2) var(--s4) var(--s2) 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: inherit;
+  }
+  thead th { font-weight: 650; border-bottom: 2px solid var(--ink); }
+  tbody th a { display: inline-block; padding-block: 3px; }
+  .about { display: block; color: var(--ink-2); }
+
+  /* Under 456px the frame is at most 288px of text, too narrow for two
+     columns of part names, so the second goes under the first. */
+  @media (max-width: 455px) {
+    thead { display: none; }
+    th, td { display: block; padding-right: 0; }
+    tbody th { padding-bottom: 0; border-bottom: 0; }
+    td { padding-top: 0; }
+  }
+</style>

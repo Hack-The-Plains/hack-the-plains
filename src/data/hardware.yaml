@@ -1,0 +1,94 @@
+# The /hardware page: boards, then the other parts. Setup steps are in setup.yaml.
+# The /setup page also reads each board's zephyr name from here.
+# Parts come from the organizers' order sheet. Prices, quantities and project
+# ideas stay off this page on purpose: teams think of their own ideas.
+# Wrap words in **double asterisks** to bold them.
+
+boards:
+  - name: Seeed XIAO ESP32-S3 Sense
+    href: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+    about: Wi-Fi, Bluetooth, camera, microphone
+    tools: Arduino IDE, ESP-IDF, or Zephyr
+    zephyr: xiao_esp32s3/esp32s3/procpu/sense
+  - name: Seeed XIAO nRF52840 Sense Plus
+    href: https://wiki.seeedstudio.com/XIAO_BLE/
+    about: Bluetooth, motion sensor, microphone
+    tools: Arduino IDE, Zephyr, or nRF Connect SDK
+    zephyr: xiao_nrf52840_plus/nrf52840/sense
+  - name: Qorvo DWM3001CDK
+    href: https://docs.zephyrproject.org/latest/boards/qorvo/decawave_dwm3001cdk/doc/index.html
+    about: Ultra-wideband distance and position
+    tools: Zephyr or nRF Connect SDK
+    zephyr: decawave_dwm3001cdk
+  - name: NVIDIA Jetson Orin Nano Super
+    href: https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html
+    about: Linux computer for AI models
+    tools: Python or C++
+
+# Not bought, so these can change.
+borrowed_note: "We're borrowing these, so the list may change."
+borrowed:
+  - name: Arduino UNO R4 WiFi
+    href: https://docs.arduino.cc/tutorials/uno-r4-wifi/r4-wifi-getting-started/
+    about: Wi-Fi, Bluetooth, 5 V pins
+    tools: Arduino IDE
+  - name: Arduino UNO Q
+    href: https://docs.arduino.cc/hardware/uno-q/
+    about: Linux computer and microcontroller on one board
+    tools: Arduino App Lab (Python and C++)
+  - name: Raspberry Pi 4
+    href: https://www.raspberrypi.com/documentation/computers/getting-started.html
+    about: Linux computer
+    tools: Python or C++
+  - name: Raspberry Pi 5 with Hailo AI HAT
+    href: https://www.raspberrypi.com/documentation/computers/ai.html
+    about: Linux computer with an AI accelerator
+    tools: Python or C++
+
+parts:
+  - title: Air and light
+    items:
+      - { name: STCC4 + SHT41, about: "CO2, temperature, humidity", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/6478/29694594" }
+      - { name: BME688, about: "Temperature, humidity, pressure, gas", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/5046/14313482" }
+      - { name: PMSA003I, about: "Particles in air (PM2.5)", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4632/12715744" }
+      - { name: MiCS5524, about: "Carbon monoxide, alcohol and VOC gas", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/3199/6152816" }
+      - { name: VEML7700, about: "Light level (lux)", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4162/9997696" }
+      - { name: SparkFun Weather Meter Kit, about: "Wind speed, wind direction, rain", href: "https://www.digikey.com/en/products/detail/sparkfun-electronics/15901/11570533" }
+  - title: Water and soil
+    items:
+      - { name: DFRobot TDS sensor, about: "Dissolved solids in water", href: "https://www.digikey.com/en/products/detail/dfrobot/SEN0244/8019062" }
+      - { name: DFRobot turbidity sensor, about: "Cloudiness of water", href: "https://www.digikey.com/en/products/detail/dfrobot/SEN0189/6588606" }
+      - { name: DFRobot pH meter V2, about: "pH of water", href: "https://www.amazon.com/dp/B07L2RSHYN" }
+      - { name: DS18B20 waterproof probe, about: "Temperature", href: "https://www.digikey.com/en/products/detail/dfrobot/DFR0198/7597054" }
+      - { name: Adafruit STEMMA soil sensor, about: "Soil moisture", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4026/9745252" }
+  - title: Distance and presence
+    items:
+      - { name: HC-SR04, about: "Ultrasonic distance, 5 V", href: "https://www.mouser.com/en/ProductDetail/SparkFun/SEN-15569" }
+      - { name: A02YYUW, about: "Ultrasonic distance, waterproof", href: "https://www.digikey.com/en/products/detail/dfrobot/SEN0311/11202577" }
+      - { name: Benewake TF-Nova, about: "Lidar distance", href: "https://www.mouser.com/en/ProductDetail/Benewake/TF-NOVA" }
+      - { name: DFRobot C4001, about: "Presence, by 24 GHz radar", href: "https://www.amazon.com/dp/B0CZ9D56KK" }
+      - { name: Magnetic door switch, about: "Open or closed", href: "https://www.mouser.com/en/ProductDetail/SparkFun/COM-13247" }
+  - title: Force and vibration
+    items:
+      - { name: Load cell (5 kg), about: "Weight, read through the NAU7802", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4541/12323573" }
+      - { name: Load sensors (50 kg), about: "Weight, four per scale", href: "https://www.sparkfun.com/load-sensor-50kg-generic.html" }
+      - { name: NAU7802, about: "Amplifier for load cells", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4538/16584123" }
+      - { name: Force sensitive resistor, about: "Pressure", href: "https://www.mouser.com/en/ProductDetail/SparkFun/SEN-09375" }
+      - { name: Piezo vibration sensor, about: "Vibration", href: "https://www.mouser.com/en/ProductDetail/SparkFun/SEN-09197" }
+  - title: Cameras and sound
+    items:
+      - { name: MLX90640, about: "Thermal camera", href: "https://www.adafruit.com/product/4407" }
+      - { name: Reolink RLC-510A, about: "Wired network camera", href: "https://www.amazon.com/dp/B09QCSWLRJ" }
+      - { name: SPH0645, about: "Microphone (I2S)", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/3421/6691114" }
+      - { name: reSpeaker XVF3800, about: "Four-microphone array (USB)", href: "https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-4-Mic-Array-With-Case-p-6490.html" }
+  - title: Radio and tags
+    items:
+      - { name: Wio-SX1262, about: "LoRa radio for XIAO boards", href: "https://www.seeedstudio.com/Wio-SX1262-for-XIAO-p-6379.html" }
+      - { name: M5Stack RFID Unit 2, about: "RFID card reader, 13.56 MHz", href: "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U031-B/15965508" }
+      - { name: NTAG213 card, about: "NFC tag", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4034/9826286" }
+  - title: Power
+    items:
+      - { name: LiPo battery, about: "3.7 V, 1200 mAh", href: "https://www.amazon.com/dp/B09G2S88Q3" }
+      - { name: bq24074 charger, about: "Charges a LiPo from USB, DC or solar", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4755/13231325" }
+      - { name: Voltaic solar panel, about: "6 V, 2 W", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/5366/15998627" }
+      - { name: INA260, about: "Measures voltage, current and power", href: "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4226/10130492" }

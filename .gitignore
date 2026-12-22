@@ -2,3 +2,5 @@ node_modules/
 dist/
 .astro/
 .claude/
+# Test copy of the skill with changed dates. Never publish it.
+skill/organizers-only/

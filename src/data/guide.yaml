@@ -2,12 +2,16 @@
 # Each section has a title, plus any of text, times, more, and link.
 # part (optional) starts a new group with its own heading: Before the event,
 # During the event, Sunday. Within a group, sections follow the weekend's order.
+# compare (optional) is a table of what is and isn't allowed: when, yes, no.
+# turn (optional) is a strip drawn to scale: minutes and what, one per part.
+# The first part is yellow.
 # more can be one string or a list of strings, one per paragraph.
 # Wrap words in **double asterisks** to bold them.
 # images (optional) show above the link: src, alt, width, height, and an
 # optional caption. avif is an optional smaller copy for newer browsers;
 # remake it when the photo changes. Tapping one opens it full size.
-# link (optional) shows last, as its own line: text and href.
+# link (optional) shows last, as its own line: text, href, and icon (a name
+# from public/link-icons.svg).
 # A blank href shows the text with "coming soon" and no link.
 # An href starting with / is a page on this site, such as /conduct.
 # Times repeat schedule.yaml; when one changes, change the other.
@@ -15,38 +19,41 @@
 - part: Before the event
   title: Who can compete
   text: "**Auburn undergraduate students only.** Students from other schools can't participate. Graduate students can't compete, but they can sign up to be mentors."
-  link:
-    text: Sign up to mentor or volunteer
-    href: /#help
 
-- title: Pre-registration
-  text: "The pre-registration form is open now. Completing it **guarantees your spot**. The form collects information about you and your team preference."
+- title: Registration
+  text: "The registration form is open now. Completing it **guarantees your spot**. The form collects information about you and your team preference."
   times:
     - when: January 1
       what: Registration closes
   link:
-    text: Pre-registration form
+    text: Registration form
+    icon: form
     href: https://auburn.qualtrics.com/jfe/form/SV_71XZi0rPkPIcz2K
 
 - title: Event updates
-  text: "We're making an email chain with everyone who registers. It is the **only official channel** for information about the event."
+  text: "Email is the **only official channel** for information about the event."
 
 - title: Makerspace safety
   text: "Every participant **must complete the Makerspace Basic Safety Training before the event**. If you haven't finished it, you can't compete."
   more: "The training involves an online module and quiz, followed by a 1-hour in-person session. Keep in mind that sessions are scheduled based on need, so complete the training in advance to avoid scheduling issues."
   link:
     text: Makerspace Basic Safety Training
+    icon: shield
     href: https://makerspace.eng.auburn.edu/training/1
 
 - title: Teams
   text: "Teams are set before the event. Check in Friday at 5:00 PM and sit with your team at your table."
-  more: "Teams will have two to five students. Students who do not indicate a preference during registration will be automatically assigned to a team based on year and major."
+  more: "Teams will have exactly five students. If you don't have a full team when you email us, we'll add people to your team automatically. Students who do not indicate a preference during registration will be automatically assigned to a team based on year and major."
 
 - title: How to prepare
-  text: "Do a small Arduino project: install the Arduino IDE, make a board blink an LED, then read a sensor and print its value."
+  text: "**Follow the setup guide before the event.** It covers the accounts you need and the tools to install on your laptop."
   more:
-    - "Getting the right tools set up and toolchains installed (VS Code, the Arduino IDE, a Linux machine) is a lot of the struggle. If you already know Python, it will help you a lot with the AI side, but it isn't required."
+    - "Getting the right tools set up and toolchains installed is a lot of the struggle. If you already know Python, it will help you a lot with the AI side, but it isn't required."
     - "Not an engineer? Come with a problem you've noticed on campus. Teams need people who can explain a problem and pitch the solution as much as they need technical people to build it."
+  link:
+    text: Setup guide
+    icon: tool
+    href: /setup
 
 - title: What to bring
   text: "Bring your laptop, charger, and any adapters or accessories you like to work with, plus paper and something to write with. Also bring your **Makerspace badge and safety glasses**. We provide the tools for the build."
@@ -66,6 +73,7 @@
       height: 580
   link:
     text: 152 Wilmore Dr, Auburn, AL 36849
+    icon: map
     href: https://www.google.com/maps/search/?api=1&query=152%20Wilmore%20Dr%2C%20Auburn%2C%20AL%2036849
 
 - part: During the event
@@ -76,6 +84,7 @@
     - "Treat other participants, mentors, judges, and staff with respect. Everyone is expected to follow the Code of Conduct."
   link:
     text: Code of Conduct
+    icon: document
     href: /conduct
 
 - title: Challenges
@@ -85,15 +94,32 @@
 
 - title: AI policy
   text: "No AI during brainstorming. After your design is set, AI is welcome for software."
-  times:
-    - when: Friday 7:00–8:00 PM
-      what: Brainstorming starts, AI tools off
-    - when: Friday 8:00 PM
-      what: Build phase starts, AI allowed for software
-  more:
-    - "From the moment you receive your challenge until the build phase starts, **do not use AI tools** (chatbots, LLMs, AI note-takers) to research the challenge, generate ideas, pick an approach, or plan how your solution will work. Research existing solutions with web search, datasheets, papers, product pages, and conversations with your teammates and mentors. If a search engine shows an AI summary, skip it and open the sources."
-    - "Once the build phase starts, **you may use AI tools for software components**: writing, debugging, and testing code. The design itself and your engineering decisions are unique to your team."
-    - "You are responsible for everything you submit and should be able to explain any part of it at presentations. If you are unsure whether something is allowed, ask a mentor."
+  compare:
+    - when: Brainstorming
+      yes:
+        - Web search
+        - Datasheets, papers, and product pages
+        - Talking to teammates and mentors
+      no:
+        - Chatbots, LLMs, and AI note-takers
+        - AI summaries in search results
+        - AI for research, ideas, or planning
+    - when: Building
+      yes:
+        - AI for writing, debugging, and testing code
+      no:
+        - AI for your design or engineering decisions
+    - when: Slides and visuals
+      yes:
+        - Diagrams you draw, even by hand
+        - KiCad schematics and CAD renders
+        - Plots of your sensor data
+      no:
+        - AI PowerPoint creators
+        - AI-generated text or themes
+        - AI animations
+        - AI graphics, including diagrams
+  more: "**You must be able to explain everything you submit.** If you're not sure something is allowed, ask a mentor."
 
 - title: Mentors
   text: "Each team is paired with a graduate student mentor. Your mentor will answer questions about the competition and help keep your build on track."
@@ -104,7 +130,8 @@
   more: "Students can't keep their projects after the event."
   link:
     text: Hardware list
-    href: ""   # link to the hardware sheet, TBD
+    icon: list
+    href: /hardware
 
 - title: Building hours
   text: "The building closes at **10:00 PM each night**, and everyone must be out by then."
@@ -127,23 +154,41 @@
   title: Presentations
   text: "Each team presents its final design and build to the judges."
   times:
-    - when: Sunday 10:00 AM
-      what: Team presentations begin
+    - when: Sunday 10:15 AM
+      what: Code and presentations submitted
+    - when: Sunday 10:30 AM
+      what: Presentations begin
+  # One team's turn, drawn to scale: each part is sized by its minutes.
+  turn:
+    - minutes: 5
+      what: Pitch
+    - minutes: 5
+      what: Q&A with the judges
+    - minutes: 2
+      what: Changeover to the next team
   more:
-    - "Teams will give a 10-minute live demonstration of their project. Teams may demonstrate the build's intended functionality, showcase software, and talk through design constraints and unique problem solutions. Slides may be used as an aid but will not count toward grading."
-    - "Each team will be given a presentation slot and all work should be completed before presentations begin."
+    - "Your pitch is a live demonstration of your project. Teams may demonstrate the build's intended functionality, showcase software, and talk through design constraints and unique problem solutions."
+    - "You are not expected to have a PowerPoint presentation. If you decide that one would aid your live demo, you may use the template we give you. Slides will not count toward grading."
+    - "Teams will present in a random order. All work should be completed and submitted by 10:15 AM."
+  link:
+    text: AI policy for slides and visuals
+    icon: image
+    href: "#ai-policy"
 
 - title: Judging
   text: "A panel of judges will decide the winner based on the final presentations."
   times:
-    - when: Sunday 12:00 PM
+    - when: Sunday 1:00 PM
       what: Judging
-  more: "Judges are five distinguished professors from different disciplines within the College of Engineering. They judge impartially, using a set of criteria provided to them."
+  more:
+    - "Judging will be primarily on **how you solved the problem**, not design language, how good your web dashboard is, or extra bells and whistles."
+    - "You will be tested on your knowledge of what you made, including software made with AI. \"I'm not sure\" is not an acceptable answer."
+    - "The five judges come from different disciplines within the College of Engineering. They judge impartially, using a set of criteria provided to them."
 
 - title: Prizes and awards
   text: "**$500** cash prize for first place. **$250** cash prize for runner-up."
   times:
-    - when: Sunday 12:30 PM
+    - when: Sunday 1:30 PM
       what: Awards
   more:
     - "The cash prize will be split evenly between team participants."

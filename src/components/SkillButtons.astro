@@ -1,0 +1,44 @@
+---
+// The AI skill's download and copy buttons. The copy button is a link to the
+// text file, so it still works if the browser blocks copying or has no
+// JavaScript. The text is in the page because Safari only allows copying
+// right after the click, not after a download.
+import { url } from '../lib/url';
+import text from '../../skill/hack-the-plains-paste.txt?raw';
+---
+<p class="actions">
+  <a class="btn btn-solid" href={url('/skill/hack-the-plains.zip')} download>Download ZIP</a>
+  <a class="btn btn-outline" href={url('/skill/hack-the-plains.txt')} data-skill={text}><span aria-live="polite">Copy text</span></a>
+</p>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-skill]').forEach((a) => {
+    const label = a.querySelector('span')!;
+    const text = label.textContent;
+    let timer: number | undefined;
+    a.addEventListener('click', async (e) => {
+      // Leave Ctrl+click and the like alone, so the file can open in a new tab.
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      try {
+        await navigator.clipboard.writeText(a.dataset.skill!);
+      } catch {
+        location.href = a.href;
+        return;
+      }
+      // Hold the size, so the shorter word doesn't shift the page.
+      a.style.minWidth = `${a.offsetWidth}px`;
+      label.textContent = 'Copied';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = text;
+        a.style.minWidth = '';
+      }, 2000);
+    });
+  });
+</script>
+
+<style>
+  .actions { margin-block: var(--s4); }
+  .btn { text-align: center; }
+</style>

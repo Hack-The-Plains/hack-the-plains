@@ -39,6 +39,28 @@ const pages: Record<string, { row: number; l: Sym; r: Sym }[]> = {
     { row: 60, l: { file: 'LS1_Speaker', w: 9.77 }, r: { file: 'BZ1_Buzzer', w: 5.87 } },
     { row: 67.5, l: { file: 'SW2_Encoder', w: 12.90 }, r: { file: 'U4_DHT11', w: 12.90 } },
   ],
+  hardware: [
+    { row: 3, l: { file: 'AE1_Antenna', w: 6.44 }, r: { file: 'MK1_Mic', w: 9.95 } },
+    { row: 9, l: { file: 'J1_USB-C', w: 25.60 }, r: { file: 'U1_ESP32-S3', w: 33.08 } },
+    { row: 16, l: { file: 'D1_LED', w: 8.53 }, r: { file: 'SW1_Button', w: 10.31 } },
+    { row: 24, l: { file: 'U2_BME280', w: 25.60 }, r: { file: 'U18_INA219', w: 20.47 } },
+    { row: 32, l: { file: 'R2_LDR', w: 7.77 }, r: { file: 'R3_Pullup', w: 7.77 } },
+    { row: 40, l: { file: 'U16_DS18B20', w: 15.94 }, r: { file: 'D2_RGB', w: 17.68 } },
+    { row: 48, l: { file: 'U6_ToF', w: 26.19 }, r: { file: 'U5_LIS3DH', w: 25.55 } },
+    { row: 56, l: { file: 'SC1_Solar', w: 7.77 }, r: { file: 'BT1_Battery', w: 10.31 } },
+  ],
+  setup: [
+    { row: 3, l: { file: 'Y1_Crystal', w: 7.77 }, r: { file: 'R1_0ohm', w: 7.77 } },
+    { row: 9, l: { file: 'U14_EEPROM', w: 20.47 }, r: { file: 'U10_555', w: 20.47 } },
+    { row: 16, l: { file: 'D1_LED', w: 8.53 }, r: { file: 'SW1_Button', w: 10.31 } },
+    { row: 23, l: { file: 'A1_Nano', w: 30.62 }, r: { file: 'U1_ESP32-S3', w: 33.08 } },
+    { row: 31, l: { file: 'C1_Cap', w: 7.77 }, r: { file: 'R3_Pullup', w: 7.77 } },
+    { row: 38, l: { file: 'J1_USB-C', w: 25.60 }, r: { file: 'U21_CAN', w: 25.55 } },
+    { row: 45, l: { file: 'D6_Diode', w: 7.77 }, r: { file: 'Q1_NPN', w: 9.37 } },
+    { row: 52, l: { file: 'U12_Shift', w: 22.08 }, r: { file: 'U22_Decoder', w: 21.37 } },
+    { row: 59, l: { file: 'BT1_Battery', w: 10.31 }, r: { file: 'C2_Decoupling', w: 7.77 } },
+    { row: 65, l: { file: 'J2_I2C', w: 6.47 }, r: { file: 'RV3_Trim', w: 7.77 } },
+  ],
   sponsor: [
     { row: 3, l: { file: 'SC1_Solar', w: 7.77 }, r: { file: 'L1_Inductor', w: 7.77 } },
     { row: 6.75, l: { file: 'T1_Transformer', w: 20.47 }, r: { file: 'U17_LiPo', w: 21.49 } },
@@ -58,7 +80,8 @@ const pages: Record<string, { row: number; l: Sym; r: Sym }[]> = {
     { row: 25.25, l: { file: 'D5_TVS', w: 8.62 }, r: { file: 'D7_Diac', w: 7.77 } },
   ],
 };
-const page = Astro.url.pathname.slice(url('/').length).replace(/\/$/, '') || 'home';
+// Pages under /setup share its symbols.
+const page = Astro.url.pathname.slice(url('/').length).replace(/^setup\/.*/, 'setup').replace(/\/$/, '') || 'home';
 
 // The narrowest screen whose gutter holds the pair; see the style block. The
 // wider of the two decides, so a pair always shows or hides together.

@@ -1,0 +1,11 @@
+---
+// An icon from public/link-icons.svg, a separate file so each page doesn't
+// carry two copies of every logo. The label always stays beside it.
+import { url } from '../lib/url';
+interface Props { name: string }
+---
+<svg class="link-icon" aria-hidden="true"><use href={`${url('/link-icons.svg')}#${Astro.props.name}`} /></svg>
+
+<style>
+  .link-icon { flex: none; width: 20px; height: 20px; }
+</style>

@@ -1,6 +1,6 @@
 # Hack the Plains
 
-Event site. Astro, static. The only client JavaScript is the Share button, copying the address from email buttons, and closing schedule days on phones.
+Event site. Astro, static. The only client JavaScript is the Share button, copying the address from email buttons, copying the AI skill's text, and closing schedule days on phones.
 
 ```bash
 npm install
@@ -22,6 +22,10 @@ All text lives in `src/data/`:
 | `sponsors.yaml` | Sponsor logos on the home page (hidden while empty) |
 | `sponsorship.yaml` | `/sponsor` |
 | `guide.yaml` | `/guide` (times repeat `schedule.yaml`) |
+| `setup.yaml` | `/setup` and its pages (accounts, tools) |
+| `hardware.yaml` | `/hardware` (boards, parts) |
+
+The AI skill on `/setup/ai-coding-tools` comes from `skill/`. Edit `skill/hack-the-plains/SKILL.md`, then run `scripts/build-skill.sh`.
 
 Text starting with `COPY:` shows on the site with a dashed outline until replaced.
 
@@ -46,6 +50,7 @@ Put them in `public/` and reference them by path.
 | --- | --- | --- |
 | Event logo | `public/logo.svg` (full lockup) and `public/logo-mark.svg` (same file with the host marks removed), set in `event.yaml` | SVG |
 | Schematic symbols | `public/symbols/`, exported from KiCad by `scripts/export-symbols.py`; placed in `src/components/Symbols.astro` | SVG |
+| Setup and guide icons | `public/link-icons.svg` | Simple Icons (CC0) and Feather (MIT), set by `icon` in `setup.yaml` and `guide.yaml` |
 | Tab icon | `public/favicon.svg` | The H from the logo, readable at 16px |
 | Home screen icon | `public/apple-touch-icon.png` | 180px PNG of the square logo |
 | Social image | `public/og.png` | 1200x630, made from `scripts/og.html` (command inside) |

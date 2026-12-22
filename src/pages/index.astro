@@ -60,7 +60,7 @@ const jsonLd = {
   isAccessibleForFree: event.cost === 'Free',
 };
 ---
-<Layout>
+<Layout credit={event.credit}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <!-- The one indulgence: the logo, large and centered. From 640px it is the

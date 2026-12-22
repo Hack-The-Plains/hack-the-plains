@@ -15,13 +15,17 @@ import event from '../data/event.yaml';
 interface Props {
   title?: string;
   description?: string;
+  /** Who wrote the page. Last line of the footer. */
+  credit?: string;
 }
-const { title, description } = Astro.props;
+const { title, description, credit } = Astro.props;
 const pageTitle = title ? `${title} | ${event.name}` : `${event.name} ${event.year}`;
 const desc = description ?? `${event.dates}, ${event.venue}, ${event.city}.`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// Marks the nav link for the page you are on (Guide, Sponsor).
+// Marks the nav link for the page you are on (Guide, Setup, Conduct, Sponsor).
 const here = (path: string) => (Astro.url.pathname.replace(/\/$/, '') === url(path) ? 'page' : undefined);
+// Every page under /setup marks Setup: "page" on the overview, "true" deeper in.
+const inSetup = here('/setup') ?? (Astro.url.pathname.startsWith(url('/setup/')) ? 'true' : undefined);
 const spots = event.registration.status === 'open' ? event.registration.spots_remaining : 0;
 ---
 <!doctype html>
@@ -62,6 +66,8 @@ const spots = event.registration.status === 'open' ? event.registration.spots_re
         <nav aria-label="Main">
           <a href={url('/#schedule')}>Schedule</a>
           <a href={url('/guide')} aria-current={here('/guide')}>Guide</a>
+          <a href={url('/setup')} aria-current={inSetup}>Setup</a>
+          <a href={url('/conduct')} aria-current={here('/conduct')}>Conduct</a>
           <a href={url('/sponsor')} aria-current={here('/sponsor')}>Sponsor</a>
         </nav>
       </div>
@@ -78,12 +84,12 @@ const spots = event.registration.status === 'open' ? event.registration.spots_re
           <div class="org-row">{event.hosts.map((o: any) => <Org org={o} />)}</div>
         </div>
         <div>
-          <p class="caption">Sponsored by</p>
-          <div class="org-row">{event.sponsored_by.map((o: any) => <Org org={o} />)}</div>
-        </div>
-        <div>
           <p class="caption">In partnership with</p>
           <div class="org-row">{event.partners.map((o: any) => <Org org={o} />)}</div>
+        </div>
+        <div>
+          <p class="caption">Sponsored by</p>
+          <div class="org-row">{event.sponsored_by.map((o: any) => <Org org={o} />)}</div>
         </div>
       </div>
       <p class="footer-links">
@@ -97,7 +103,7 @@ const spots = event.registration.status === 'open' ? event.registration.spots_re
           <Share />
         </div>
       )}
-      <p class="muted disclaimer">{event.disclaimer}</p>
+      {credit && <p class="muted credit">{credit}</p>}
     </footer>
   </body>
 </html>
@@ -156,6 +162,13 @@ const spots = event.registration.status === 'open' ? event.registration.spots_re
   @media (min-width: 640px) {
     .site-header nav { flex: none; gap: var(--s5); }
   }
+  /* Under 375px the five links (about 285px at 16px) don't fit the frame,
+     which is 240px at 320px. There the bar uses the screen width less 12px
+     a side, and 14px text. */
+  @media (max-width: 374px) {
+    .site-header .bar { width: auto; max-width: none; margin-inline: var(--s3); }
+    .site-header nav { font-size: 0.875rem; }
+  }
   .site-header nav a {
     display: flex;
     align-items: center;
@@ -169,7 +182,7 @@ const spots = event.registration.status === 'open' ? event.registration.spots_re
   }
   .site-header nav a:hover { color: var(--link); text-decoration: underline; }
   /* The page you are on gets a blue bar, the one place color marks state. */
-  .site-header nav a[aria-current='page'] { border-bottom-color: var(--blue); }
+  .site-header nav a[aria-current] { border-bottom-color: var(--blue); }
 
   .orgs {
     display: flex;
@@ -190,5 +203,5 @@ const spots = event.registration.status === 'open' ? event.registration.spots_re
     margin-top: var(--s6);
   }
   .social { margin-top: var(--s5); }
-  .disclaimer { margin-top: var(--s4); font-size: 0.875rem; }
+  .credit { margin-top: var(--s5); font-size: 0.875rem; }
 </style>

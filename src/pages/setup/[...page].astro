@@ -1,0 +1,198 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Text from '../../components/Text.astro';
+import Icon from '../../components/Icon.astro';
+import LinkIcon from '../../components/LinkIcon.astro';
+import SkillButtons from '../../components/SkillButtons.astro';
+import SetupNav from '../../components/SetupNav.astro';
+import hw from '../../data/hardware.yaml';
+import { groups, pages, intro, credit, slug } from '../../lib/setup';
+import { url } from '../../lib/url';
+
+// /setup is the overview; every other page comes from setup.yaml.
+export function getStaticPaths() {
+  return [
+    { params: { page: undefined }, props: { i: -1 } },
+    ...pages.map((p, i) => ({ params: { page: p.path.replace('/setup/', '') }, props: { i } })),
+  ];
+}
+const { i } = Astro.props;
+const page = pages[i];
+const current = page?.path ?? '/setup';
+const prev = i > 0 ? pages[i - 1] : i === 0 ? { title: 'Overview', path: '/setup' } : undefined;
+const next = pages[i + 1];
+const zephyr = hw.boards.filter((b: any) => b.zephyr);
+---
+<Layout title={page ? `${page.title} setup` : 'Setup'} credit={credit}>
+  <section class="frame block">
+    <h1 class="tab">{page?.title ?? 'Setup'}</h1>
+
+    <div class="panel docs">
+      <div class="side"><SetupNav current={current} /></div>
+      <details class="menu">
+        <summary>Setup pages</summary>
+        <SetupNav current={current} />
+      </details>
+
+      <div class="body">
+        {!page && (
+          <>
+            <p><Text value={intro} /></p>
+            {groups.map((g) => (
+              <section>
+                <h2 class="sub">{g.title}</h2>
+                {g.split && g.text && <p><Text value={g.text} /></p>}
+                <ul class="list">
+                  {g.split
+                    ? g.pages.map((p) => <li><LinkIcon name={p.icon} /><a href={url(p.path)}>{p.title}</a></li>)
+                    : g.pages[0].tools.map((t: any) => <li><LinkIcon name={t.icon} /><a href={url(`${g.pages[0].path}#${slug(t.title)}`)}>{t.title}</a></li>)}
+                </ul>
+              </section>
+            ))}
+          </>
+        )}
+
+        {page?.text && <p><Text value={page.text} /></p>}
+        {page?.tools.map((t: any) => (
+          <section>
+            {!page.split && <h2 class="sub" id={slug(t.title)}><LinkIcon name={t.icon} />{t.title}</h2>}
+            {!page.split && t.text && <p><Text value={t.text} /></p>}
+            {t.skill && <SkillButtons />}
+            {t.apps && (
+              <table class="apps" aria-labelledby={slug(t.title)}>
+                <tbody>
+                  {t.apps.map((a: any) => (
+                    <tr>
+                      <th scope="row">{a.name}</th>
+                      <td><Text value={a.text} />{a.href && <> <a href={url(a.href)} download={a.href.startsWith('/skill/') || undefined}>{a.link}</a></>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {t.steps && <ol>
+              {t.steps.map((s: any) => (
+                <li>
+                  {s.href ? <a href={url(s.href)}><Text value={s.text} /></a> : <Text value={s.text} />}
+                  {s.code && <pre tabindex="0"><code>{s.code.trimEnd()}</code></pre>}
+                </li>
+              ))}
+            </ol>}
+          </section>
+        ))}
+        {page?.tools.some((t: any) => t.board_names) && (
+          <section>
+            <h2 class="sub" id="board-names">Board names for west build</h2>
+            <table aria-labelledby="board-names">
+              <tbody>
+                {zephyr.map((b: any) => <tr><th scope="row">{b.name}</th><td><code>{b.zephyr}</code></td></tr>)}
+              </tbody>
+            </table>
+          </section>
+        )}
+
+        <nav class="turn" aria-label="Previous and next">
+          {prev && <a class="btn btn-outline" href={url(prev.path)} rel="prev"><Icon name="back" /><span><span class="visually-hidden">Previous: </span>{prev.title}</span></a>}
+          {next && <a class="btn btn-outline next" href={url(next.path)} rel="next"><span><span class="visually-hidden">Next: </span>{next.title}</span><Icon name="forward" /></a>}
+        </nav>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Phones and tablets: the page list is a closed menu above the text.
+     From 900px the frame is at least 9 squares (864px), which fits a bar two
+     squares wide plus a column of at least 528px. */
+  .docs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .side { display: none; }
+  .menu { border: 2px solid var(--ink); }
+  summary { padding: var(--s3) var(--s4); font-weight: 650; cursor: pointer; }
+  .menu[open] { padding-bottom: var(--s3); }
+  @media (min-width: 900px) {
+    .docs { grid-template-columns: calc(2 * var(--cell)) minmax(0, 1fr); gap: var(--half); }
+    .menu { display: none; }
+    .side {
+      display: block;
+      align-self: start;
+      position: sticky;
+      top: calc(var(--banner) + var(--s4));
+      /* 17 links are about 700px tall; short screens scroll the bar itself. */
+      max-height: calc(100vh - var(--banner) - 2 * var(--s4));
+      overflow-y: auto;
+      /* Line the link text up with the heading tab above it. */
+      margin-left: -15px;
+    }
+  }
+
+  .body {
+    display: grid;
+    /* minmax(0) lets long code lines scroll inside their box instead of
+       widening the page. */
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--s6);
+    max-width: var(--measure);
+  }
+  h2 {
+    padding-bottom: var(--s2);
+    margin-bottom: var(--s3);
+    border-bottom: 2px solid var(--ink);
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+  p + ol, p + ul { margin-top: var(--s3); }
+  ol { padding-left: 1.5em; }
+  /* The icons stand in for bullets. */
+  .list { padding: 0; list-style: none; }
+  .list li { display: flex; align-items: center; gap: var(--s2); }
+  ol > li + li { margin-top: var(--s3); }
+  li a { padding-block: 3px; }
+  ul li + li { margin-top: var(--s2); }
+
+  /* Commands are machine text, so they get the mono face. */
+  code { font-family: var(--mono); font-size: 0.9375rem; }
+  td code { overflow-wrap: anywhere; }
+  pre {
+    margin: var(--s2) 0 0;
+    padding: var(--s3);
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+  }
+
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: var(--s2) var(--s4) var(--s2) 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: inherit;
+  }
+
+  /* App names are short, so the steps get the width. */
+  .apps th { width: 6.5rem; font-weight: 650; }
+  .apps a { padding-block: 3px; }
+
+  /* Two equal boxes, Next always on the right. Stacked on phones, where half
+     of 288px would break most titles over three lines. */
+  .turn { display: grid; gap: var(--s3); }
+  @media (min-width: 640px) {
+    .turn { grid-template-columns: 1fr 1fr; }
+    .next { grid-column: 2; }
+  }
+  /* Each box's text and arrow sit on the side it points to. */
+  .turn a { display: flex; align-items: center; gap: var(--s3); }
+  .turn :global(.icon) { flex: none; margin: 0; }
+  .turn .next { justify-content: flex-end; text-align: right; }
+
+  /* Under 456px the frame is at most 288px of text, too narrow for two
+     columns, so the second goes under the first. */
+  @media (max-width: 455px) {
+    th, td { display: block; padding-right: 0; }
+    th { padding-bottom: 0; border-bottom: 0; }
+    td { padding-top: 0; }
+    .apps th { width: auto; }
+  }
+</style>

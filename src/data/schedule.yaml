@@ -18,7 +18,7 @@
       item: Build phase
       note: Project work can officially begin.
     - time: 10:00 PM
-      item: Day 1 wrap-up, building closes
+      item: Building closes
 - day: Saturday, January 23
   rows:
     - time: 8:00 AM
@@ -35,15 +35,19 @@
       item: Building closes
 - day: Sunday, January 24
   rows:
-    - time: 7:00 AM
-      item: Breakfast
     - time: 8:00 AM
       item: Makerspace opens
+    - time: 9:30 AM
+      item: Brunch
     - time: 10:00 AM
-      item: Makerspace closes, team presentations begin
-    - time: 12:00 PM
-      item: Judging
-    - time: 12:30 PM
-      item: Awards
+      item: Makerspace closes
+    - time: 10:15 AM
+      item: Code and presentations submitted
+    - time: 10:30 AM
+      item: Presentations begin
     - time: 1:00 PM
+      item: Judging
+    - time: 1:30 PM
+      item: Awards
+    - time: 2:00 PM
       item: Dismissal

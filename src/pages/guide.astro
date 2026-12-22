@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Text from '../components/Text.astro';
+import LinkIcon from '../components/LinkIcon.astro';
 import guide from '../data/guide.yaml';
+import event from '../data/event.yaml';
 import { url } from '../lib/url';
 
 // Groups sections under their part heading (Before the event, During the
@@ -16,7 +18,7 @@ for (const r of guide) {
   parts[parts.length - 1].sections.push(r);
 }
 ---
-<Layout title="Participant guide">
+<Layout title="Participant guide" credit={event.credit}>
   <section class="frame block">
     <h1 class="tab">Participant guide</h1>
 
@@ -37,6 +39,26 @@ for (const r of guide) {
                   </tbody>
                 </table>
               )}
+              {r.turn && (
+                <ol class="turn">
+                  {r.turn.map((t: any) => (
+                    <li style={`--min: ${t.minutes}`}><span class="caption">{t.minutes} minutes</span><span><Text value={t.what} /></span></li>
+                  ))}
+                </ol>
+              )}
+              {r.compare && (
+                <table class="compare" aria-labelledby={slug(r.title)}>
+                  <thead><tr><th scope="col">Allowed</th><th scope="col">Not allowed</th></tr></thead>
+                  {r.compare.map((c: any) => (
+                    <tbody>
+                      <tr><th scope="rowgroup" colspan="2"><Text value={c.when} /></th></tr>
+                      <tr>
+                        {[c.yes, c.no].map((l: string[]) => <td><ul>{l.map((x) => <li><Text value={x} /></li>)}</ul></td>)}
+                      </tr>
+                    </tbody>
+                  ))}
+                </table>
+              )}
               {r.more && [r.more].flat().map((m: string) => <p><Text value={m} /></p>)}
               {r.images?.map((i: any) => (
                 <figure class:list={[{ tall: i.height > i.width }]}>
@@ -49,7 +71,7 @@ for (const r of guide) {
                   {i.caption && <figcaption>{i.caption}</figcaption>}
                 </figure>
               ))}
-              {r.link && <p class="link">{r.link.href ? <a href={url(r.link.href)}>{r.link.text}</a> : `${r.link.text} coming soon`}</p>}
+              {r.link && <p class="link">{r.link.icon && <LinkIcon name={r.link.icon} />}{r.link.href ? <a href={url(r.link.href)}>{r.link.text}</a> : `${r.link.text} coming soon`}</p>}
             </section>
           ))}
         </section>
@@ -86,6 +108,7 @@ for (const r of guide) {
   .guide p + table,
   .guide table + p,
   .guide p + p { margin-top: var(--s3); }
+  .guide .link { display: flex; align-items: center; gap: var(--s2); }
   .guide p + .link { margin-top: var(--s2); }
 
   table { width: 100%; border-collapse: collapse; }
@@ -111,4 +134,45 @@ for (const r of guide) {
     th { padding: var(--s2) 0 0; border-bottom: 0; white-space: normal; }
     td { padding-top: 0; }
   }
+
+  /* One team's turn as a strip, each part as wide as its share of the time.
+     Yellow marks the team's own part, the pitch (black on yellow 9.0:1). */
+  .turn {
+    display: flex;
+    margin: var(--s5) 0;
+    padding: 0;
+    list-style: none;
+    border: 2px solid var(--ink);
+  }
+  .turn li {
+    flex: var(--min) 1 0;
+    min-width: 0;
+    padding: var(--s3) var(--s2);
+    line-height: 1.3;
+  }
+  .turn li + li { border-left: 2px solid var(--ink); }
+  .turn li:first-child { background: var(--yellow); }
+  .turn span { display: block; }
+  .turn .caption { margin-bottom: var(--s1); }
+  .turn li:last-child { font-size: 0.9375rem; }
+  /* Below 900px the frame is 528px at most, which leaves the 2-minute part
+     89px, too narrow for its label, so the strip stands up. 27px a minute gives it 54px, enough for two lines; min-height
+     lets it grow with larger text. */
+  @media (max-width: 899px) {
+    .turn { flex-direction: column; }
+    .turn li { flex: none; min-height: calc(var(--min) * 27px); padding-block: var(--s1); }
+    .turn li + li { border-left: 0; border-top: 2px solid var(--ink); }
+    .turn .caption { margin-bottom: 0; }
+    .turn li:last-child { font-size: inherit; }
+  }
+
+  /* What's allowed beside what isn't. Stays side by side on phones: each
+     column is about 135px there, enough for the short lines in guide.yaml. */
+  .compare { table-layout: fixed; }
+  .compare th, .compare td { display: table-cell; width: auto; white-space: normal; padding: var(--s2) var(--s3) var(--s2) 0; }
+  .compare td + td, .compare th + th { padding-left: var(--s3); padding-right: 0; border-left: 1px solid var(--rule); }
+  .compare thead th { font-family: var(--font); font-size: 1.0625rem; font-weight: 700; border-bottom: 2px solid var(--ink); }
+  .compare tbody th { padding-top: var(--s4); border-bottom: 0; }
+  .compare ul { padding-left: 1.1em; }
+  .compare li + li { margin-top: var(--s1); }
 </style>
